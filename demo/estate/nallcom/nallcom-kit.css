@@ -1,0 +1,36 @@
+/* Nallcom brand kit: font, colour tokens (Dark / Light), theme toggle */
+@font-face{font-family:"Outfit";src:url("outfit.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root[data-theme="dark"]{
+  --nc-bg:#0B0B0C;--nc-surface:#141416;--nc-surface-2:#1C1C1F;--nc-surface-3:#242428;
+  --nc-line:#2A2A2E;--nc-line-2:#1F1F23;--nc-ink:#EDEDF0;--nc-ink-2:#B9B9C1;--nc-muted:#8E8E98;
+  --nc-accent:#63D651;--nc-accent-hover:#7BE36B;--nc-accent-ink:#0B0B0C;--nc-accent-soft:rgba(99,214,81,.14);--nc-accent-text:#63D651;
+  --nc-neon:#39FF14;--nc-ok:#63D651;--nc-ok-soft:rgba(99,214,81,.14);--nc-warn:#F5B544;--nc-warn-soft:rgba(245,181,68,.14);
+  --nc-bad:#F2555A;--nc-bad-soft:rgba(242,85,90,.14);--nc-info:#6CB4FF;--nc-info-soft:rgba(108,180,255,.14);
+  --nc-bar:#111113;--nc-bar-ink:#EDEDF0;--nc-scrim:rgba(0,0,0,.62);
+  --nc-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.45);
+  --nc-font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+:root,:root[data-theme="light"]{
+  --nc-bg:#F4F4F6;--nc-surface:#FFFFFF;--nc-surface-2:#F0F0F3;--nc-surface-3:#E7E7EB;
+  --nc-line:#E2E2E7;--nc-line-2:#ECECF0;--nc-ink:#0B0B0C;--nc-ink-2:#3A3A40;--nc-muted:#6B6B74;
+  --nc-accent:#22841F;--nc-accent-hover:#1B6B18;--nc-accent-ink:#FFFFFF;--nc-accent-soft:#E3F3E0;--nc-accent-text:#1B6B18;
+  --nc-neon:#39FF14;--nc-ok:#22841F;--nc-ok-soft:#E3F3E0;--nc-warn:#B26B00;--nc-warn-soft:#FFF1D6;
+  --nc-bad:#D02F35;--nc-bad-soft:#FDE4E4;--nc-info:#1F6FD1;--nc-info-soft:#E3EEFB;
+  --nc-bar:#FFFFFF;--nc-bar-ink:#0B0B0C;--nc-scrim:rgba(11,11,12,.45);
+  --nc-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.08);
+  --nc-font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+.nc-theme-toggle{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  background:var(--nc-surface-2);border:1px solid var(--nc-line);cursor:pointer;font:600 12px/1 var(--nc-font);color:var(--nc-muted);
+  flex:none;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent;vertical-align:middle}
+.nc-theme-toggle span{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;transition:background .18s,color .18s}
+.nc-theme-toggle svg{width:14px;height:14px;flex:none}
+:root[data-theme="dark"] .nc-theme-toggle .nc-t-d,:root:not([data-theme]) .nc-theme-toggle .nc-t-d,
+:root[data-theme="light"] .nc-theme-toggle .nc-t-l{background:var(--nc-accent);color:var(--nc-accent-ink)}
+.nc-theme-toggle:focus-visible{outline:2px solid var(--nc-accent);outline-offset:2px}
+.nc-theme-toggle.nc-float{position:fixed;top:12px;right:12px;z-index:2147483000;box-shadow:var(--nc-shadow)}
+.nc-theme-toggle.nc-compact span{padding:6px 8px}.nc-theme-toggle.nc-compact b{display:none}
+@media (max-width:560px){.nc-theme-toggle span{padding:6px 8px}.nc-theme-toggle b{display:none}}
+@media print{.nc-theme-toggle{display:none!important}}
