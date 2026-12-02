@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nallcom</title>
+<meta name="description" content="Nallcom – softuer, website dhe teknologji për biznese në Kosovë dhe Shqipëri: platforma mjekësore, arka POS, porosi online, kamera IP, kontroll qasjeje, rrjete dhe Wi-Fi.">
+<meta property="og:title" content="Nallcom">
+<meta property="og:description" content="Software, websites and technology for businesses in Kosovo and Albania.">
+<meta property="og:image" content="thumb.jpg">
+<meta name="theme-color" content="#F4F4F6">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="alternate" hreflang="sq" href="./">
+<style>
+/* VOICE  confident product studio: a company that ships real software and installs real hardware
+   IDEA   the site behaves like a Nallcom app: white workspace, app sidebar, live screens, a printed proposal
+   PICTURE the hero "workspace" window: six business tabs switching between real app screens
+   COLOUR  light Nallcom branding: #F4F4F6 ground, white panels, ink #0B0B0C, green #22841F; neon only on the logo dot
+   TYPE    Outfit (brand face) for everything, weights 400/500/650
+   LAYOUT  title across the top, workspace full width beneath; on phones tabs become a scrolling row above the screen */
+@font-face{font-family:Outfit;src:url(assets/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#F4F4F6;--panel:#FFFFFF;--line:#E2E2E7;--line2:#ECECF0;--ink:#0B0B0C;--ink2:#3A3A40;--muted:#6B6B74;--acc:#22841F;--acc-h:#1B6B18;--acc-s:#E3F3E0;--r:16px;--sh:0 1px 2px rgba(11,11,12,.05),0 10px 30px -12px rgba(11,11,12,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,4vw)}
+@media(min-width:1320px){.wrap{padding:0 40px}}
+.band{padding:clamp(56px,7vw,104px) 0}
+.white{background:var(--panel)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap}
+.btn:hover{border-color:#C9C9D0}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-h)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:0 15px;font-size:15px;border-radius:10px}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,.tab:focus-visible{outline:3px solid #9AD08F;outline-offset:2px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--ink2);font-size:18px;max-width:560px}
+@media(max-width:820px){.sec-head{grid-template-columns:1fr}}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:30px;width:auto}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav a{padding:9px 13px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--ink2);font-size:15.5px}
+.nav a:hover{background:var(--bg);color:var(--ink)}
+.hd .sp{flex:1}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.lang button{border:0;background:transparent;min-width:42px;height:34px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(11,11,12,.12)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:1060px){.nav{display:none}.burger{display:inline-flex}.hd .cta{display:none}
+ .nav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:72px;background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(20px,4vw) 18px;margin:0;box-shadow:var(--sh)}
+ .nav.open a{padding:14px 12px;font-size:17px}}
+@media(max-width:420px){.logo img{height:25px}.hd .wrap{gap:10px}.lang button{min-width:36px}}
+
+/* hero */
+.hero{padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,88px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-bottom:36px}
+.hero h1{font-size:clamp(38px,4.7vw,60px)}
+.hero-top p{font-size:18.5px;color:var(--ink2);margin-bottom:22px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero-top{grid-template-columns:1fr}}
+.ws{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 2px 4px rgba(11,11,12,.04),0 40px 80px -40px rgba(11,11,12,.32);overflow:hidden}
+.ws-bar{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-bottom:1px solid var(--line2)}
+.ws-bar img{height:22px;width:auto}
+.ws-addr{flex:1;max-width:420px;margin:0 auto;height:32px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:14px;overflow:hidden;white-space:nowrap}
+.ws-addr b{color:var(--ink);font-weight:600}
+.ws-bar .pick{font-size:14px;color:var(--muted);white-space:nowrap}
+.ws-body{display:grid;grid-template-columns:232px minmax(0,1fr)}
+.tabs{display:flex;flex-direction:column;gap:4px;padding:16px 12px;border-right:1px solid var(--line2);background:#FAFAFB}
+.tab{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border:0;border-radius:12px;background:transparent;text-align:left;font-weight:500;font-size:15.5px;color:var(--ink2);cursor:pointer;overflow:hidden}
+.tab .ic{color:var(--muted)}
+.tab:hover{background:var(--bg)}
+.tab[aria-selected=true]{background:var(--acc-s);color:var(--ink);font-weight:600}
+.tab[aria-selected=true] .ic{color:var(--acc)}
+.tab .pg{position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:rgba(34,132,31,.18);opacity:0}
+.tab[aria-selected=true] .pg{opacity:1}
+.tab .pg i{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
+.view{position:relative;aspect-ratio:16/10;background:var(--bg);overflow:hidden}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .55s ease}
+.view img.on{opacity:1}
+.ws-info{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:16px 28px;align-items:center;padding:18px 22px;border-top:1px solid var(--line2)}
+.ws-info .cap{font-size:16px;color:var(--ink2)}
+.inc{display:flex;flex-wrap:wrap;gap:6px}
+.inc span{font-size:13.5px;padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.ws-info .acts{flex-wrap:nowrap}
+@media(max-width:1100px){.ws-info{grid-template-columns:1fr}.ws-info .acts{flex-wrap:wrap}}
+@media(max-width:820px){.ws-body{grid-template-columns:1fr}
+ .tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line2);padding:10px;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}.tab{flex:none;min-height:44px}.ws-bar .pick{display:none}}
+@media(max-width:520px){.ws-addr{display:none}.ws-info{padding:16px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:14px}
+.fact b{font-size:34px;font-weight:650;letter-spacing:-.03em;line-height:1;color:var(--acc)}
+.fact span{font-size:15px;color:var(--ink2);line-height:1.35}
+.fact .ic{color:var(--acc);width:30px;height:30px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.grp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px 40px;padding-top:36px;border-top:1px solid var(--line)}
+.grp+.grp{margin-top:56px}
+.grp-h h3{font-size:26px;letter-spacing:-.02em}
+.grp-h p{color:var(--muted);margin-top:8px}
+.soft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.band.white .card{background:#FAFAFB}
+.ibox{width:46px;height:46px;border-radius:12px;background:var(--acc-s);color:var(--acc);display:grid;place-items:center;margin-bottom:16px}
+.card p{color:var(--ink2);margin-top:8px;font-size:15.5px}
+.card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.card li{display:flex;gap:8px;font-size:15px;color:var(--ink2)}
+.card li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:9px}
+.field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.fi{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line2)}
+.fi .ibox{margin:0;width:42px;height:42px}
+.fi p{color:var(--ink2);font-size:15px;margin-top:3px}
+@media(max-width:1100px){.soft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grp{grid-template-columns:1fr}}
+@media(max-width:620px){.soft,.field{grid-template-columns:1fr}}
+
+/* software thumbs + field gallery */
+.card.sw{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sthumb{position:relative;aspect-ratio:16/9;background:var(--bg);overflow:hidden;border-bottom:1px solid var(--line2)}
+.sthumb img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .5s ease}
+.card.sw:hover .sthumb img{transform:scale(1.04)}
+.sthumb .ibox{position:absolute;left:14px;bottom:-1px;margin:0;border-radius:12px 12px 0 0;background:var(--panel);border:1px solid var(--line2);border-bottom:0}
+.card.sw .cb{padding:18px 22px 22px}
+.fgrp{padding-top:36px;border-top:1px solid var(--line);margin-top:56px}
+.fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.fhead h3{font-size:26px;letter-spacing:-.02em}
+.fhead p{color:var(--muted);margin-top:8px}
+.fnav{display:flex;gap:8px;flex:none}
+.fscroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:#C9C9D0 transparent}
+.fc{flex:0 0 min(360px,82vw);scroll-snap-align:start;background:#FAFAFB;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.fc .fimg{aspect-ratio:4/3;background:#EEF0F4;overflow:hidden}
+.fc .fimg img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.fc:hover .fimg img{transform:scale(1.04)}
+.fc .fb{padding:18px 20px 22px;display:flex;gap:14px}
+.fc .fb .ibox{margin:0;width:42px;height:42px}
+.fc p{color:var(--ink2);font-size:15px;margin-top:4px}
+/* team + process */
+.tp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.team{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.team img{width:100%;height:auto;aspect-ratio:1600/820;object-fit:cover;background:#EEF0F4}
+.team figcaption{padding:18px 22px 22px;color:var(--ink2)}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tb span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--acc-s);color:var(--ink)}
+.tb .ic{width:16px;height:16px;color:var(--acc)}
+.steps{display:grid;gap:12px;grid-auto-rows:1fr}
+.st{align-items:center}
+.st{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.st .ibox{margin:0;flex:none}
+.st p{color:var(--ink2);font-size:15.5px;margin-top:4px}
+@media(max-width:960px){.tp{grid-template-columns:1fr}}
+/* hero backdrop */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 82% 18%,rgba(34,132,31,.10),transparent 70%),radial-gradient(40% 40% at 8% 90%,rgba(34,132,31,.06),transparent 70%),radial-gradient(rgba(11,11,12,.07) 1px,transparent 1.2px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+/* projects */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:500;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip small{font-size:13px;color:var(--muted)}
+.chip[aria-pressed=true] small{color:#B9B9C2}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pgrid.all .pc:nth-child(-n+2){grid-column:span 2}
+.pc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.pc .shot{position:relative;aspect-ratio:16/10;background:var(--bg);overflow:hidden;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.pc .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--panel);color:var(--ink2);box-shadow:0 2px 8px rgba(11,11,12,.12)}
+.badge.live{background:var(--acc);color:#fff}
+.badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.pc .bd{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h3{font-size:18px}
+.pc .tg{color:var(--muted);font-size:15px}
+.pc .ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.xbtn.sq{width:40px;height:40px;border-radius:10px}
+.qr{display:flex;gap:18px;align-items:center;margin-top:12px;padding:18px 20px;border:1px dashed var(--line);border-radius:var(--r)}
+.qr img{width:112px;height:112px;flex:none;padding:8px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.qr b{display:block;font-size:17px;font-weight:600}
+.qr span{color:var(--ink2);font-size:15px}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid.all .pc:nth-child(-n+2){grid-column:auto}}
+@media(max-width:620px){.pgrid{grid-template-columns:1fr}}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;color:var(--ink)}
+dialog::backdrop{background:rgba(11,11,12,.42);backdrop-filter:blur(3px)}
+.det{width:min(1180px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;background:var(--panel);border-radius:22px;overflow:auto;overscroll-behavior:contain}
+.det-hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:18px 24px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.det-hd h2{font-size:clamp(22px,2.4vw,30px)}
+.det-hd p{color:var(--muted);font-size:15px;margin-top:4px}
+.det-hd .x{margin-left:auto}
+.xbtn{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer}
+.gal{position:relative;background:var(--bg);border-bottom:1px solid var(--line2)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0;padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px}
+.slide .frm{height:min(58vh,560px);background:#ECECF0;border-radius:14px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+.slide .frm img,.slide .frm video{width:100%;height:100%;object-fit:contain}
+.slide figcaption{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.slide figcaption b{font-weight:600;font-size:17px}
+.slide figcaption span{color:var(--ink2)}
+.gnav{display:flex;align-items:center;gap:10px;padding:0 24px 18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.dots button{width:30px;height:6px;border-radius:3px;border:0;background:#D6D6DC;cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--acc)}
+.det-bd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 44px;padding:28px 24px 30px}
+.det-bd h3{font-size:16px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.det-bd .ab{font-size:17px;color:var(--ink2)}
+.kv{margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:15px;color:var(--ink2)}
+.kv b{color:var(--ink);font-weight:600}
+.det-bd ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.det-bd li{display:flex;gap:10px;color:var(--ink2)}
+.det-bd li .ic{color:var(--acc);width:20px;height:20px;margin-top:3px}
+.det-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.note{font-size:14.5px;color:var(--muted);margin-top:12px}
+@media(max-width:760px){.slide .frm{height:auto;aspect-ratio:16/10}.det{width:100vw;max-height:100dvh;border-radius:0;height:100dvh}.det-bd{grid-template-columns:1fr}.slide{padding:14px}.gnav{padding:0 14px 14px}.det-hd{padding:14px 16px}}
+.demo{width:100vw;height:100dvh;background:var(--panel);display:flex;flex-direction:column}
+.demo-hd{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.demo-hd img{height:24px;width:auto}
+.demo-hd b{font-weight:600}
+.demo-hd .hint{font-size:14px;color:var(--ink2);background:var(--acc-s);padding:6px 12px;border-radius:999px}
+.demo-hd .sp{flex:1}
+.demo iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.demo .mob{display:none;font-size:14px;color:var(--muted);padding:8px 16px;background:var(--bg)}
+@media(max-width:760px){.demo .mob{display:block}.demo-hd .tabl{display:none}}
+
+/* builder */
+.bld{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.step{padding:24px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step h3{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.step h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600;flex:none}
+.step .hint{color:var(--muted);font-size:15px;margin:-6px 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px;font-weight:500;text-align:left}
+.opt .ic{width:20px;height:20px;color:var(--muted)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc-s);color:var(--ink)}
+.opt[aria-pressed=true] .ic{color:var(--acc)}
+.opt .ck{width:18px;height:18px;border-radius:5px;border:1.6px solid #C3C3CB;display:grid;place-items:center;flex:none}
+.opt[aria-pressed=true] .ck{background:var(--acc);border-color:var(--acc)}
+.opt .ck svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.opt[aria-pressed=true] .ck svg{opacity:1}
+.sub{font-size:14px;font-weight:600;color:var(--muted);margin:14px 0 8px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+label.f{display:grid;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink2)}
+.inp{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:16px}
+.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,132,31,.18)}
+textarea.inp{min-height:120px;resize:vertical}
+.sheet{position:sticky;top:96px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px dashed var(--line)}
+.sheet-hd img{height:24px;width:auto}
+.sheet-hd span{font-size:14px;color:var(--muted);text-align:right}
+.sheet-bd{padding:20px 24px;display:grid;gap:16px}
+.sheet h4{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.sheet .who{font-size:21px;font-weight:650;letter-spacing:-.015em;line-height:1.2}
+.sheet .who small{display:block;font-size:15px;font-weight:400;color:var(--ink2);margin-top:4px;letter-spacing:0}
+.sl{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.sl li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.sl li .ic{width:18px;height:18px;color:var(--acc);margin-top:3px}
+.apps{display:flex;flex-wrap:wrap;gap:6px}
+.apps button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.apps button:hover{border-color:var(--acc)}
+.nx{font-size:15px;color:var(--ink2);padding:12px 14px;border-radius:12px;background:var(--acc-s)}
+.sheet-ft{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 22px}
+.empty{color:var(--muted);font-size:15px}
+.bbar{display:none}
+@media(max-width:960px){.bld{grid-template-columns:1fr}.sheet{position:static}
+ .bbar{display:flex;position:sticky;bottom:12px;z-index:5;align-items:center;justify-content:space-between;gap:10px;margin:8px 72px 0 0;padding:8px 8px 8px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);font-weight:600;font-size:15px}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.ps{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.ps .ibox{margin-bottom:18px}
+.ps p{color:var(--ink2);margin-top:8px;font-size:15.5px}
+.ps::after{content:"";position:absolute;top:46px;right:-17px;width:18px;height:2px;background:var(--line)}
+.ps:last-child::after{display:none}
+@media(max-width:900px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}.ps::after{display:none}}
+@media(max-width:520px){.proc{grid-template-columns:1fr}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.cinfo{display:grid;gap:12px}
+.ci{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:#FAFAFB;text-decoration:none}
+a.ci:hover{border-color:var(--acc)}
+.ci .ibox{margin:0}
+.ci small{display:block;font-size:14px;color:var(--muted)}
+.ci b{font-size:19px;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
+.area{color:var(--ink2);margin-top:6px}
+form.cf{background:#FAFAFB;border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:14px}
+.res{display:none;border-radius:14px;padding:16px;background:var(--acc-s);font-size:15.5px}
+.res.on{display:block}
+.res pre{white-space:pre-wrap;font:inherit;font-size:14.5px;background:var(--panel);border-radius:10px;padding:12px;margin:10px 0;border:1px solid var(--line)}
+.res .acts{gap:8px}
+.err{color:#B42318;font-size:15px;display:none}
+.err.on{display:block}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+
+/* footer */
+.foot{background:#EBEBEF;padding:44px 0 34px;border-top:1px solid var(--line)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+.foot img{height:28px;width:auto;margin-bottom:12px}
+.foot p,.foot a{color:var(--ink2);font-size:15px}
+.foot h4{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600}
+.foot nav{display:grid;gap:6px}
+.foot nav a{text-decoration:none}
+.foot nav a:hover{color:var(--ink)}
+.copy{grid-column:1/-1;border-top:1px solid #D9D9DF;padding-top:18px;font-size:14px;color:var(--muted)}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(34,132,31,.55);text-decoration:none}
+.wa-fab svg{width:28px;height:28px;fill:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-med" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01M8 14h8M8 17h5"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3M9.3 8.5h5.4l-.6 5.5H9.9z"/><path d="M10.6 8.5a1.4 1.4 0 0 1 2.8 0"/></symbol>
+<symbol id="i-pos" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 15.5h3"/></symbol>
+<symbol id="i-hr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-custom" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="10" rx="2.5"/><path d="M15.5 10.5l5-2.8v8.6l-5-2.8"/><circle cx="7" cy="12" r="1.6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-access" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="10" r="2.6"/><path d="M8.5 16.5h7"/></symbol>
+<symbol id="i-intercom" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="9" y="5.5" width="6" height="5" rx="1"/><path d="M10 14.5h4M10 17.5h4"/></symbol>
+<symbol id="i-alarm" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-barrier" viewBox="0 0 24 24"><path d="M5 21V9M2.5 21h5"/><rect x="3.5" y="7" width="18" height="4" rx="2"/><path d="M9 7l2.2 4M14.5 7l2.2 4"/></symbol>
+<symbol id="i-rack" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M7.5 6h.01M7.5 12h.01M7.5 18h.01M11 6h5M11 12h5M11 18h5"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".9"/></symbol>
+<symbol id="i-support" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.6-2 2.5-5 2.5"/></symbol>
+<symbol id="i-hardware" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></symbol>
+<symbol id="i-visit" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 3.5a5 5 0 0 0-4.4 6.8L3.5 17.1V20.5h3.4l6.8-6.8a5 5 0 0 0 6.8-4.4l-3 1.2-2.6-2.6z"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 15v-3.5L7 6h10l2 5.5V15"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M5 17v2.5M19 17v2.5"/><circle cx="7.5" cy="14" r=".9"/><circle cx="16.5" cy="14" r=".9"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 9h4v12M3 21h18"/><path d="M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-apps" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></symbol>
+</defs>
+</svg>
+
+<header class="hd">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Nallcom"><img src="assets/logo.svg" alt="Nallcom" width="129" height="30"></a>
+  <nav class="nav" id="nav">
+   <a href="#sherbimet" data-t="nav_services">Shërbimet</a>
+   <a href="#projektet" data-t="nav_projects">Projektet</a>
+   <a href="#zgjidhja" data-t="nav_builder">Zgjidhja juaj</a>
+   <a href="#procesi" data-t="nav_process">Si punojmë</a>
+   <a href="#kontakti" data-t="nav_contact">Kontakti</a>
+  </nav>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Gjuha / Language / Jezik">
+   <button type="button" data-l="sq" title="Shqip">SQ</button><button type="button" data-l="en" title="English">EN</button><button type="button" data-l="sr" title="Srpski">SR</button>
+  </div>
+  <a class="btn pri sm cta" href="#kontakti" data-t="cta_quote">Kërko ofertë</a>
+  <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-top">
+  <h1 data-t="hero_h1">Softuer dhe teknologji për bizneset në Kosovë dhe Shqipëri.</h1>
+  <div>
+   <p data-t="hero_p">Ndërtojmë aplikacionet që i përdorni çdo ditë, nga arka te kartela e pacientit, dhe e instalojmë teknologjinë në terren: kamera, qasje, rrjete dhe Wi-Fi.</p>
+   <div class="acts">
+    <a class="btn pri" href="#projektet"><svg class="ic"><use href="#i-play"/></svg><span data-t="hero_b1">Provo një aplikacion live</span></a>
+    <a class="btn" href="#zgjidhja"><span data-t="hero_b2">Ndërto zgjidhjen tënde</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+   </div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="ws">
+   <div class="ws-bar"><img src="assets/mark.svg" alt="" width="22" height="22"><span class="pick" data-t="ws_pick">Zgjidhni biznesin tuaj</span><div class="ws-addr"><svg class="ic" style="width:16px;height:16px"><use href="#i-globe"/></svg><span>nallcom.com/</span><b id="wsAddr">health</b></div></div>
+   <div class="ws-body">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div>
+     <div class="view" id="view"></div>
+     <div class="ws-info">
+      <p class="cap" id="wsCap"></p>
+      <div><div class="inc" id="wsInc"></div></div>
+      <div class="acts" id="wsActs"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>10</b><span data-t="f1">aplikacione gati për përdorim</span></div>
+   <div class="fact"><b>5</b><span data-t="f2">provohen live në këtë faqe</span></div>
+   <div class="fact"><b>3</b><span data-t="f3">gjuhë në website</span></div>
+   <div class="fact"><svg class="ic"><use href="#i-tools"/></svg><span data-t="f4">Instalim dhe trajnim në terren</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band white" id="sherbimet">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="srv_h">Shërbimet</h2><p data-t="srv_p">Një ekip për softuerin dhe për instalimin. Nuk ju duhet të koordinoni tre firma për një projekt.</p></div>
+  <div class="grp"><div class="grp-h"><h3 data-t="srv_soft">Softuer</h3><p data-t="srv_soft_p">Aplikacione që i ndërtojmë dhe i mirëmbajmë vetë.</p></div><div class="soft" id="soft"></div></div>
+  <div class="fgrp"><div class="fhead"><div><h3 data-t="srv_field">Në terren</h3><p data-t="srv_field_p">Instalim, konfigurim dhe mirëmbajtje nga teknikët tanë.</p></div><div class="fnav"><button class="xbtn" type="button" data-fs="-1" aria-label="‹"><svg class="ic"><use href="#i-left"/></svg></button><button class="xbtn" type="button" data-fs="1" aria-label="›"><svg class="ic"><use href="#i-right"/></svg></button></div></div><div class="fscroll" id="field"></div></div>
+ </div>
+</section>
+
+<section class="band" id="projektet">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="prj_h">Projektet</h2><p data-t="prj_p">Dhjetë aplikacione të Nallcom, të ridizajnuara me brandin tonë dhe me të dhëna demo. Pesë prej tyre i provoni live këtu, pa instalim.</p></div>
+  <div class="flt" id="flt" role="group"></div>
+  <div class="pgrid all" id="pgrid"></div>
+ </div>
+</section>
+
+<section class="band white" id="zgjidhja">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="b_h">Ndërtoni zgjidhjen tuaj</h2><p data-t="b_p">Zgjidhni biznesin dhe çfarë ju duhet. Propozimi përgatitet menjëherë dhe na e dërgoni me një klik.</p></div>
+  <div class="bld">
+   <div>
+    <div class="step"><h3><i>1</i><span data-t="b_s1">Biznesi juaj</span></h3><div class="opts" id="bSec"></div></div>
+    <div class="step"><h3><i>2</i><span data-t="b_s2">Çfarë ju duhet</span></h3><p class="hint" data-t="b_s2n">I kemi shënuar ato që zgjedhin më shpesh bizneset si i juaji. Ndryshojini lirisht.</p>
+     <div class="sub" data-t="srv_soft">Softuer</div><div class="opts" id="bSoft"></div>
+     <div class="sub" data-t="srv_field">Në terren</div><div class="opts" id="bField"></div></div>
+    <div class="step"><h3><i>3</i><span data-t="b_s3">Madhësia</span></h3><div class="opts" id="bSize"></div>
+     <div class="row2"><label class="f"><span data-t="b_name">Emri ose biznesi</span><input class="inp" id="bName" autocomplete="organization"></label><label class="f"><span data-t="b_city">Qyteti</span><input class="inp" id="bCity" autocomplete="address-level2"></label></div></div>
+    <div class="bbar"><span id="bCount"></span><a class="btn pri sm" href="#bSheet"><span data-t="b_sheet">Propozim paraprak</span><svg class="ic"><use href="#i-arrow"/></svg></a></div>
+   </div>
+   <aside class="sheet" id="bSheet" aria-live="polite">
+    <div class="sheet-hd"><img src="assets/logo.svg" alt="Nallcom" width="103" height="24"><span><span data-t="b_sheet">Propozim paraprak</span><br><span id="bDate"></span></span></div>
+    <div class="sheet-bd" id="sheet"></div>
+    <div class="sheet-ft">
+     <a class="btn pri sm" id="bWa" href="#" target="_blank" rel="noopener"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#wa"/></svg><span data-t="b_wa">Dërgo në WhatsApp</span></a>
+     <a class="btn sm" id="bMail" href="#"><svg class="ic"><use href="#i-mail"/></svg><span data-t="b_mail">Dërgo me email</span></a>
+     <button class="btn sm" type="button" id="bCopy"><svg class="ic"><use href="#i-copy"/></svg><span data-t="b_copy">Kopjo</span></button>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="procesi">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="p_h">Si punojmë</h2><p data-t="p_p">Nga vizita e parë deri te mbështetja pas dorëzimit, me një person kontakti gjatë gjithë projektit.</p></div>
+  <div class="tp">
+   <figure class="team"><img src="assets/team/team.webp" alt="Nallcom" width="1600" height="820" loading="lazy"><figcaption><span data-t="team_cap">Ekipi i Nallcom në terren: instalim, konfigurim dhe trajnim në vend, me pajisjet dhe automjetin tonë.</span><div class="tb"><span><svg class="ic"><use href="#i-check"/></svg><span data-t="team_b1">Teknikë të trajnuar</span></span><span><svg class="ic"><use href="#i-check"/></svg><span data-t="team_b2">Instalim i pastër dhe i testuar</span></span><span><svg class="ic"><use href="#i-check"/></svg><span data-t="team_b3">Një person kontakti</span></span></div></figcaption></figure>
+   <div class="steps" id="proc"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band white" id="kontakti">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="c_h">Kontakti</h2><p data-t="c_p">Na shkruani ose na telefononi. Përgjigjemi brenda ditës së punës.</p></div>
+  <div class="ct">
+   <div>
+    <div class="cinfo">
+     <a class="ci" href="tel:+38349317656"><span class="ibox"><svg class="ic"><use href="#i-phone"/></svg></span><span><small data-t="c_phone">Telefon dhe WhatsApp</small><b>+383 49 317 656</b></span></a>
+     <a class="ci" href="mailto:nallcom.ks@gmail.com"><span class="ibox"><svg class="ic"><use href="#i-mail"/></svg></span><span><small data-t="c_mail">Email</small><b>nallcom.ks@gmail.com</b></span></a>
+     <div class="ci"><span class="ibox"><svg class="ic"><use href="#i-visit"/></svg></span><span><small data-t="c_loc">Zyra</small><b data-t="c_city">Mitrovicë, Kosovë</b></span></div>
+    </div>
+    <p class="area" data-t="c_area">Punojmë në gjithë Kosovën dhe Shqipërinë.</p>
+    <div class="qr"><img src="assets/wa-qr.svg" alt="QR WhatsApp +383 49 317 656" width="112" height="112"><div><b data-t="c_qr_t">Na shkruani në WhatsApp</b><span data-t="c_qr">Skanoni kodin me kamerën e telefonit dhe biseda hapet direkt.</span></div></div>
+   </div>
+   <form class="cf" id="cf" novalidate>
+    <div class="row2" style="margin:0"><label class="f"><span data-t="c_fname">Emri dhe mbiemri</span><input class="inp" id="fName" autocomplete="name" required></label><label class="f"><span data-t="c_fco">Biznesi</span><input class="inp" id="fCo" autocomplete="organization"></label></div>
+    <div class="row2" style="margin:0"><label class="f"><span data-t="c_ftel">Telefoni</span><input class="inp" id="fTel" type="tel" autocomplete="tel"></label><label class="f"><span data-t="c_fmail">Email</span><input class="inp" id="fMail" type="email" autocomplete="email"></label></div>
+    <label class="f"><span data-t="c_fsrv">Shërbimi</span><select class="inp" id="fSrv"></select></label>
+    <label class="f"><span data-t="c_fmsg">Mesazhi</span><textarea class="inp" id="fMsg"></textarea></label>
+    <p class="err" id="fErr" data-t="c_req">Plotësoni emrin dhe telefonin ose email-in.</p>
+    <div><button class="btn pri" type="submit"><span data-t="c_fsend">Dërgo kërkesën</span><svg class="ic"><use href="#i-arrow"/></svg></button></div>
+    <div class="res" id="fRes"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div><img src="assets/logo.svg" alt="Nallcom" width="120" height="28"><p data-t="ft_p">Softuer, website dhe teknologji për biznese.</p><p style="margin-top:10px">IT Solutions · Medical Platforms · Website</p></div>
+  <div><h4 data-t="nav_projects">Projektet</h4><nav id="ftPrj"></nav></div>
+  <div><h4 data-t="nav_contact">Kontakti</h4><nav><a href="tel:+38349317656">+383 49 317 656</a><a href="mailto:nallcom.ks@gmail.com">nallcom.ks@gmail.com</a><span style="color:var(--ink2);font-size:15px" data-t="c_city">Mitrovicë, Kosovë</span></nav></div>
+  <div class="copy">© 2026 Nallcom. <span data-t="ft_rights">Të gjitha të drejtat e rezervuara.</span></div>
+ </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/38349317656" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<dialog id="dDet" aria-labelledby="detTitle"><div class="det" id="det"></div></dialog>
+<dialog id="dDemo" aria-label="Demo"><div class="demo">
+ <div class="demo-hd"><img src="assets/mark.svg" alt="" width="24" height="24"><b id="demoName"></b><span class="hint" id="demoHint"></span><span class="sp"></span>
+  <a class="btn sm tabl" id="demoTab" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg><span data-t="demo_tab">Hape në dritare të re</span></a>
+  <button class="xbtn" type="button" id="demoX"><svg class="ic"><use href="#i-x"/></svg><span class="sr" style="position:absolute;left:-9999px" data-t="close">Mbyll</span></button></div>
+ <p class="mob" data-t="demo_mobile">Aplikacioni është për kompjuter ose tablet; në telefon hapet më i vogël.</p>
+ <iframe id="demoFrame" title="Demo" src="about:blank"></iframe>
+</div></dialog>
+
+<script>
+{
+const CFG = {
+  // Ngjitni këtu çelësin falas nga web3forms.com që formulari ta dërgojë kërkesën direkt në email (pa e hapur aplikacionin e email-it).
+  web3formsKey: '',
+  email: 'nallcom.ks@gmail.com',
+  wa: '38349317656'
+};
+const D = {"ui":{"nav_services":["Shërbimet","Services","Usluge"],"nav_projects":["Projektet","Projects","Projekti"],"nav_builder":["Zgjidhja juaj","Your solution","Vaše rešenje"],"nav_process":["Si punojmë","How we work","Kako radimo"],"nav_contact":["Kontakti","Contact","Kontakt"],"cta_quote":["Kërko ofertë","Get a quote","Zatražite ponudu"],"hero_h1":["Softuer dhe teknologji për bizneset në Kosovë dhe Shqipëri.","Software and technology for businesses in Kosovo and Albania.","Softver i tehnologija za firme na Kosovu i u Albaniji."],"hero_p":["Ndërtojmë aplikacionet që i përdorni çdo ditë, nga arka te kartela e pacientit, dhe e instalojmë teknologjinë në terren: kamera, qasje, rrjete dhe Wi-Fi.","We build the apps you use every day, from the till to the patient file, and install the technology on site: cameras, access control, networks and Wi-Fi.","Pravimo aplikacije koje koristite svaki dan, od kase do kartona pacijenta, i postavljamo tehnologiju na terenu: kamere, kontrolu pristupa, mreže i Wi-Fi."],"hero_b1":["Provo një aplikacion live","Try an app live","Isprobajte aplikaciju uživo"],"hero_b2":["Ndërto zgjidhjen tënde","Build your solution","Sastavite svoje rešenje"],"ws_pick":["Zgjidhni biznesin tuaj","Pick your business","Izaberite svoju delatnost"],"ws_inc":["Përfshin","Includes","Uključuje"],"ws_open":["Shiko projektin","View project","Pogledaj projekat"],"ws_live":["Provo live","Try it live","Probaj uživo"],"f1":["aplikacione gati për përdorim","ready-to-use applications","gotovih aplikacija"],"f2":["provohen live në këtë faqe","can be tried live on this site","možete probati uživo ovde"],"f3":["gjuhë në website","website languages","jezika na sajtu"],"f4":["Instalim dhe trajnim në terren","On-site installation and training","Instalacija i obuka na terenu"],"srv_h":["Shërbimet","Services","Usluge"],"srv_p":["Një ekip për softuerin dhe për instalimin. Nuk ju duhet të koordinoni tre firma për një projekt.","One team for the software and the installation, so you never coordinate three companies for one project.","Jedan tim za softver i za instalaciju, pa ne morate da usklađujete tri firme za jedan projekat."],"srv_soft":["Softuer","Software","Softver"],"srv_soft_p":["Aplikacione që i ndërtojmë dhe i mirëmbajmë vetë.","Applications we build and maintain ourselves.","Aplikacije koje sami pravimo i održavamo."],"srv_field":["Në terren","On site","Na terenu"],"srv_field_p":["Instalim, konfigurim dhe mirëmbajtje nga teknikët tanë.","Installation, setup and maintenance by our technicians.","Instalacija, podešavanje i održavanje od strane naših tehničara."],"prj_h":["Projektet","Projects","Projekti"],"prj_p":["Dhjetë aplikacione të Nallcom, të ridizajnuara me brandin tonë dhe me të dhëna demo. Pesë prej tyre i provoni live këtu, pa instalim.","Ten Nallcom applications, redesigned in our brand and filled with demo data. Five of them run live right here, with nothing to install.","Deset Nallcom aplikacija, redizajniranih u našem brendu i sa demo podacima. Pet možete probati uživo ovde, bez instalacije."],"flt_all":["Të gjitha","All","Sve"],"badge_live":["Provo live","Live demo","Uživo"],"badge_srv":["Demo në takim","Demo on request","Demo na sastanku"],"prj_open":["Hap projektin","Open project","Otvori projekat"],"det_about":["Për aplikacionin","About the app","O aplikaciji"],"det_feats":["Çfarë bën","What it does","Šta radi"],"det_login":["Hyrja demo","Demo login","Demo prijava"],"det_ui":["Ndërfaqja e aplikacionit: shqip","App interface: Albanian","Interfejs aplikacije: albanski"],"det_video":["Video prezantuese","Walkthrough video","Prezentacioni video"],"det_ask":["Kërko demonstrim","Request a demo","Zatražite demonstraciju"],"det_srvnote":["Ky aplikacion punon me server. Ua tregojmë live në takim ose në zyrën tuaj.","This app runs on a server. We show it to you live at a meeting or at your office.","Ova aplikacija radi na serveru. Pokazujemo je uživo na sastanku ili u vašoj kancelariji."],"demo_hint":["Të dhënat demo ruhen vetëm në këtë shfletues.","Demo data is stored only in this browser.","Demo podaci se čuvaju samo u ovom pregledaču."],"demo_tab":["Hape në dritare të re","Open in a new tab","Otvori u novom prozoru"],"demo_mobile":["Aplikacioni është për kompjuter ose tablet; në telefon hapet më i vogël.","This app is made for a computer or tablet; on a phone it shows smaller.","Aplikacija je za računar ili tablet; na telefonu se prikazuje manje."],"close":["Mbyll","Close","Zatvori"],"prev":["Para","Previous","Prethodna"],"next":["Pas","Next","Sledeća"],"b_h":["Ndërtoni zgjidhjen tuaj","Build your solution","Sastavite svoje rešenje"],"b_p":["Zgjidhni biznesin dhe çfarë ju duhet. Propozimi përgatitet menjëherë dhe na e dërgoni me një klik.","Choose your business and what you need. The proposal is ready instantly and reaches us in one click.","Izaberite delatnost i šta vam treba. Predlog je odmah spreman i stiže nam jednim klikom."],"b_s1":["Biznesi juaj","Your business","Vaša delatnost"],"b_s2":["Çfarë ju duhet","What you need","Šta vam treba"],"b_s2n":["I kemi shënuar ato që zgjedhin më shpesh bizneset si i juaji. Ndryshojini lirisht.","We have ticked what businesses like yours usually choose. Change anything you like.","Označili smo ono što firme poput vaše najčešće biraju. Slobodno menjajte."],"b_s3":["Madhësia","Size","Veličina"],"b_sz1":["1 lokal","1 location","1 lokacija"],"b_sz2":["2–5 lokale","2–5 locations","2–5 lokacija"],"b_sz3":["6+ lokale","6+ locations","6+ lokacija"],"b_city":["Qyteti","City","Grad"],"b_name":["Emri ose biznesi","Name or business","Ime ili firma"],"b_sheet":["Propozim paraprak","Preliminary proposal","Preliminarni predlog"],"b_for":["Për","For","Za"],"b_apps":["Aplikacionet Nallcom që ju përshtaten","Nallcom apps that fit you","Nallcom aplikacije za vas"],"b_next":["Hapi tjetër: vizitë në terren dhe ofertë me çmime brenda 48 orëve pune.","Next step: an on-site visit and a priced offer within 48 working hours.","Sledeći korak: obilazak na terenu i ponuda sa cenama u roku od 48 radnih sati."],"b_empty":["Zgjidhni të paktën një shërbim.","Pick at least one service.","Izaberite bar jednu uslugu."],"b_wa":["Dërgo në WhatsApp","Send on WhatsApp","Pošalji na WhatsApp"],"b_mail":["Dërgo me email","Send by email","Pošalji e-poštom"],"b_copy":["Kopjo","Copy","Kopiraj"],"b_copied":["U kopjua","Copied","Kopirano"],"b_msg":["Përshëndetje Nallcom, dëshiroj një ofertë.","Hello Nallcom, I would like a quote.","Pozdrav Nallcom, želim ponudu."],"team_cap":["Ekipi i Nallcom në terren: instalim, konfigurim dhe trajnim në vend, me pajisjet dhe automjetin tonë.","The Nallcom field team: installation, setup and training on site, with our own equipment and vehicle.","Nallcom tim na terenu: instalacija, podešavanje i obuka na licu mesta, sa našom opremom i vozilom."],"team_b1":["Teknikë të trajnuar","Trained technicians","Obučeni tehničari"],"team_b2":["Instalim i pastër dhe i testuar","Clean, tested installation","Uredna i testirana instalacija"],"team_b3":["Një person kontakti","One contact person","Jedna kontakt osoba"],"p_h":["Si punojmë","How we work","Kako radimo"],"p_p":["Nga vizita e parë deri te mbështetja pas dorëzimit, me një person kontakti gjatë gjithë projektit.","From the first visit to support after handover, with one contact person for the whole project.","Od prve posete do podrške nakon predaje, sa jednom kontakt osobom tokom celog projekta."],"c_h":["Kontakti","Contact","Kontakt"],"c_p":["Na shkruani ose na telefononi. Përgjigjemi brenda ditës së punës.","Write or call us. We reply within the working day.","Pišite ili nas pozovite. Odgovaramo u toku radnog dana."],"c_phone":["Telefon dhe WhatsApp","Phone and WhatsApp","Telefon i WhatsApp"],"c_mail":["Email","Email","E-pošta"],"c_loc":["Zyra","Office","Kancelarija"],"c_city":["Mitrovicë, Kosovë","Mitrovica, Kosovo","Mitrovica, Kosovo"],"c_area":["Punojmë në gjithë Kosovën dhe Shqipërinë.","We work across Kosovo and Albania.","Radimo na celom Kosovu i u Albaniji."],"c_qr_t":["Na shkruani në WhatsApp","Message us on WhatsApp","Pišite nam na WhatsApp"],"c_qr":["Skanoni kodin me kamerën e telefonit dhe biseda hapet direkt.","Scan the code with your phone camera and the chat opens straight away.","Skenirajte kod kamerom telefona i razgovor se odmah otvara."],"c_fname":["Emri dhe mbiemri","Full name","Ime i prezime"],"c_fco":["Biznesi","Business","Firma"],"c_ftel":["Telefoni","Phone","Telefon"],"c_fmail":["Email","Email","E-pošta"],"c_fsrv":["Shërbimi","Service","Usluga"],"c_fmsg":["Mesazhi","Message","Poruka"],"c_fsend":["Dërgo kërkesën","Send request","Pošalji zahtev"],"c_req":["Plotësoni emrin dhe telefonin ose email-in.","Please fill in your name and a phone or email.","Unesite ime i telefon ili e-poštu."],"c_ok":["Faleminderit! Kërkesa u dërgua. Ju kontaktojmë së shpejti.","Thank you! Your request was sent. We will contact you soon.","Hvala! Zahtev je poslat. Uskoro vas kontaktiramo."],"c_ready":["Kërkesa është gati. Dërgojeni në mënyrën që ju përshtatet:","Your request is ready. Send it the way that suits you:","Zahtev je spreman. Pošaljite ga kako vam odgovara:"],"c_other":["Tjetër","Other","Drugo"],"ft_p":["Softuer, website dhe teknologji për biznese.","Software, websites and technology for businesses.","Softver, website i tehnologija za firme."],"ft_rights":["Të gjitha të drejtat e rezervuara.","All rights reserved.","Sva prava zadržana."],"lang_name":["Shqip","English","Srpski"]},"sectors":[{"id":"health","name":["Shëndetësi","Healthcare","Zdravstvo"],"img":"medical/03","projects":["medical","klinika","fizio"],"srv":["med","web","network","cam_biz","access","hardware","support"],"cap":["Kartela, terminet, laboratori dhe radha me TV në një platformë, me website dhe termine online.","Patient files, appointments, laboratory and a TV queue in one platform, plus a website and online booking.","Kartoni, termini, laboratorija i red sa TV ekranom na jednoj platformi, uz website i online zakazivanje."]},{"id":"food","name":["Restorante","Restaurants","Restorani"],"img":"restaurant/01","projects":["restaurant","kiosk","pos"],"srv":["order","web","pos","network","cam_biz","hardware"],"cap":["Website me menu, porosi online, kioska me prekje, kuzhina, shoferët dhe ekrani TV.","A website with your menu, online ordering, touch kiosks, kitchen screens, drivers and a TV display.","Website sa menijem, online porudžbine, kiosci na dodir, kuhinja, dostavljači i TV ekran."]},{"id":"retail","name":["Dyqane","Shops","Prodavnice"],"img":"pos/02","projects":["pos","autoparts"],"srv":["pos","hardware","cam_biz","alarm","network"],"cap":["Arkë me prekje për mallra me peshë dhe me copë, stoku, kuponi dhe raportet e xhiros.","A touch till for weighed and per-item goods, with stock, receipts and turnover reports.","Kasa na dodir za robu na meru i na komad, sa zalihama, računima i izveštajima o prometu."]},{"id":"auto","name":["Auto","Automotive","Auto"],"img":"autoservice/04","projects":["autoservice","autoparts"],"srv":["pos","custom","cam_biz","network","hardware"],"cap":["Pranimi i veturave, fletëpranimi i punës dhe raporti për servise, arka dhe stoku për pjesë.","Car intake, job sheets and service reports for garages; checkout and stock for parts stores.","Prijem vozila, radni nalog i izveštaj za servise; kasa i zalihe za auto-delove."]},{"id":"office","name":["Zyre & kompani","Offices","Kancelarije"],"img":"hr/02","projects":["hr"],"srv":["hr","web","cabling","network","access","intercom","support"],"cap":["Orari i punës nga telefoni me GPS dhe foto, rrjeti, qasja dhe IT support për ekipin.","Clock-in by phone with GPS and photo, plus the network, access control and IT support for your team.","Radno vreme preko telefona sa GPS-om i fotografijom, uz mrežu, kontrolu pristupa i IT podršku za tim."]},{"id":"build","name":["Ndërtim & banesa","Real estate","Nekretnine"],"img":"estate/03","projects":["estate"],"srv":["web","intercom","access","barrier","cam_biz","cabling","alarm"],"cap":["Shitja e banesave me ndërtesën në 3D, kontratat dhe këstet, plus interfona, qasja dhe parkingu.","Apartment sales with the building in 3D, contracts and instalments, plus intercoms, access and parking.","Prodaja stanova sa zgradom u 3D, ugovorima i ratama, uz interfone, pristup i parking."]}],"soft":[{"id":"med","img":"medical/03","icon":"med","name":["Platforma mjekësore","Medical platforms","Medicinske platforme"],"d":["Kartela, terminet, laboratori, radha me TV dhe HR për spitale, poliklinika dhe klinika.","Patient records, appointments, laboratory, TV queue and HR for hospitals, polyclinics and clinics.","Kartoni pacijenata, termini, laboratorija, red sa TV ekranom i HR za bolnice, poliklinike i klinike."],"pts":[["ICD-10, receta dhe fatura","Rezultate online me QR","Termine online për pacientët"],["ICD-10, prescriptions and invoices","Online results with QR","Online booking for patients"],["ICD-10, recepti i fakture","Online rezultati preko QR koda","Online zakazivanje za pacijente"]]},{"id":"web","img":"klinika/01","icon":"web","name":["Website","Website","Website"],"d":["Website i shpejtë në disa gjuhë, me rezervime, porosi ose katalog që e ndryshoni vetë.","Fast websites in several languages, with booking, ordering or a catalogue you can edit yourself.","Brz website na više jezika, sa rezervacijama, porudžbinama ili katalogom koji sami menjate."],"pts":[["Dizajn sipas brendit tuaj","Rezervime dhe porosi online","Gati për Google dhe telefon"],["Design in your brand","Online booking and ordering","Ready for Google and phones"],["Dizajn po vašem brendu","Online rezervacije i porudžbine","Spreman za Google i telefone"]]},{"id":"order","img":"restaurant/02","icon":"order","name":["Porosi online & kioska","Online ordering & kiosks","Online porudžbine i kiosci"],"d":["Porosi nga telefoni, kioska me prekje, kuzhina, shoferët dhe ekrani TV për restorante.","Phone ordering, touch kiosks, kitchen screens, drivers and a TV display for restaurants.","Porudžbine preko telefona, kiosci na dodir, kuhinja, dostavljači i TV ekran za restorane."],"pts":[["Shanku me zile dhe barazimi","Kupon me numër dhe TV","Menu me foto dhe oferta"],["Counter alerts and driver cash-up","Numbered tickets and TV display","Menu with photos and offers"],["Šank sa zvonom i obračun","Listić sa brojem i TV ekran","Meni sa slikama i ponudama"]]},{"id":"pos","img":"pos/02","icon":"pos","name":["Arka POS & stoku","POS & inventory","Kasa POS i zalihe"],"d":["Arkë me prekje për dyqane, pjesë këmbimi dhe servise, me stok, fatura dhe raporte.","Touch POS for shops, spare-parts stores and garages, with stock, invoices and reports.","Kasa na dodir za prodavnice, auto-delove i servise, sa zalihama, fakturama i izveštajima."],"pts":[["Barkod, peshë ose copë","Lajmërim kur stoku mbaron","Punon edhe pa internet"],["Barcode, weight or per item","Low-stock alerts","Works offline"],["Barkod, težina ili komad","Upozorenje kad zalihe ističu","Radi i bez interneta"]]},{"id":"hr","img":"hr/02","icon":"hr","name":["HR & orari i punës","HR & time attendance","HR i radno vreme"],"d":["Hyrje dhe dalje nga telefoni me GPS dhe foto, orët, vonesat dhe pagat.","Clock in and out by phone with GPS and photo, plus hours, late arrivals and pay.","Prijava i odjava preko telefona sa GPS-om i fotografijom, sati, kašnjenja i plate."],"pts":[["Zona e lejuar në hartë","Raport orësh dhe pagash","Eksport në CSV"],["Allowed zone on the map","Hours and pay report","CSV export"],["Dozvoljena zona na mapi","Izveštaj o satima i platama","Izvoz u CSV"]]},{"id":"custom","img":"estate/03","icon":"custom","name":["Softuer me porosi","Custom software","Softver po meri"],"d":["Keni një proces që nuk e mbulon asnjë program? E ndërtojmë aplikacionin sipas mënyrës si punoni ju.","A process no off-the-shelf program covers? We build the app around the way you work.","Imate proces koji nijedan program ne pokriva? Pravimo aplikaciju po načinu na koji radite."],"pts":[["Analizë në vend","Trajnim i stafit","Mirëmbajtje dhe përmirësime"],["On-site analysis","Staff training","Maintenance and updates"],["Analiza na licu mesta","Obuka osoblja","Održavanje i nadogradnje"]]}],"field":[{"id":"cam_biz","img":"s-ip-biznes","icon":"cam","name":["IP kamera për biznese","IP cameras for businesses","IP kamere za firme"],"d":["Kamera me rezolucion të lartë, regjistrim dhe shikim live nga telefoni.","High-resolution cameras with recording and live view on your phone.","Kamere visoke rezolucije sa snimanjem i prikazom uživo na telefonu."]},{"id":"cam_home","img":"s-ip-shtepi","icon":"home","name":["IP kamera për shtëpi","Home IP cameras","IP kamere za kuće"],"d":["Siguri për shtëpinë dhe oborrin, me njoftime në telefon.","Security for your home and yard, with alerts on your phone.","Bezbednost kuće i dvorišta, sa obaveštenjima na telefonu."]},{"id":"access","img":"s-access","icon":"access","name":["Kontroll qasjeje","Access control","Kontrola pristupa"],"d":["Hyrje me kartelë, kod ose gisht, me evidencë kush hyn dhe kur.","Entry by card, code or fingerprint, with a log of who comes in and when.","Ulaz karticom, šifrom ili otiskom prsta, sa evidencijom ko i kada ulazi."]},{"id":"intercom","img":"s-interfon","icon":"intercom","name":["Interfon me video","Video intercom","Video interfon"],"d":["Interfona audio dhe video për shtëpi, banesa dhe zyre.","Audio and video intercoms for homes, apartment buildings and offices.","Audio i video interfoni za kuće, zgrade i kancelarije."]},{"id":"alarm","img":"s-alarm","icon":"alarm","name":["Alarme zjarri & ndërhyrjeje","Fire & intrusion alarms","Alarmi za požar i provalu"],"d":["Sensorë tymi dhe lëvizjeje, sirena dhe njoftim në telefon.","Smoke and motion sensors, sirens and alerts on your phone.","Senzori dima i pokreta, sirene i obaveštenja na telefonu."]},{"id":"barrier","img":"s-barrier","icon":"barrier","name":["Barriera parkingu","Parking barriers","Parking rampe"],"d":["Rampa me telekomandë, kartelë ose lexim targash.","Barriers opened by remote, card or plate recognition.","Rampe na daljinski, karticu ili prepoznavanje tablica."]},{"id":"cabling","img":"s-infrastruktura","icon":"rack","name":["Kabllim i strukturuar & rack","Structured cabling & racks","Strukturno kabliranje i rek"],"d":["Kabllim, patch panel, rack dhe etiketim i rregullt, gati për rritje.","Cabling, patch panels, racks and clean labelling, ready to grow.","Kabliranje, patch paneli, rek ormari i uredno obeležavanje, spremno za rast."]},{"id":"network","img":"s-wifi","icon":"wifi","name":["Rrjete & Wi-Fi","Networks & Wi-Fi","Mreže i Wi-Fi"],"d":["Switch, router dhe Wi-Fi për gjithë objektin, me rrjet të veçantë për mysafirë.","Switches, routers and Wi-Fi for the whole building, with a separate guest network.","Svičevi, ruteri i Wi-Fi za ceo objekat, sa posebnom mrežom za goste."]},{"id":"support","img":"s-it-support","icon":"support","name":["IT support & mirëmbajtje","IT support & maintenance","IT podrška i održavanje"],"d":["Ndihmë në vend dhe në distancë, kopje rezervë dhe mirëmbajtje e rregullt.","On-site and remote help, backups and regular maintenance.","Pomoć na licu mesta i na daljinu, rezervne kopije i redovno održavanje."]},{"id":"hardware","img":"s-hardware","icon":"hardware","name":["Pajisje IT & POS","IT & POS hardware","IT i POS oprema"],"d":["Kompjuterë, printera faturash, skanerë barkodi, peshore dhe ekrane me prekje.","Computers, receipt printers, barcode scanners, scales and touch screens.","Računari, štampači računa, barkod skeneri, vage i ekrani na dodir."]}],"process":[{"icon":"visit","t":["Vizita dhe analiza","Visit and analysis","Poseta i analiza"],"d":["Vijmë te ju, shohim si punoni dhe çfarë keni tashmë.","We come to you and look at how you work and what you already have.","Dolazimo kod vas i gledamo kako radite i šta već imate."]},{"icon":"doc","t":["Propozimi","Proposal","Predlog"],"d":["Ofertë e qartë me pajisjet, softuerin, afatet dhe çmimet.","A clear offer with hardware, software, timeline and prices.","Jasna ponuda sa opremom, softverom, rokovima i cenama."]},{"icon":"tools","t":["Instalimi","Installation","Instalacija"],"d":["Teknikët tanë instalojnë, konfigurojnë dhe testojnë gjithçka.","Our technicians install, configure and test everything.","Naši tehničari instaliraju, podešavaju i testiraju sve."]},{"icon":"support","t":["Trajnimi dhe mbështetja","Training and support","Obuka i podrška"],"d":["Trajnojmë stafin dhe mbetemi pranë jush pas dorëzimit.","We train your staff and stay with you after handover.","Obučavamo osoblje i ostajemo uz vas posle predaje."]}],"filters":[["health",["Shëndetësi","Healthcare","Zdravstvo"]],["food",["HORECA","HORECA","HORECA"]],["retail",["Shitje","Retail","Maloprodaja"]],["auto",["Auto","Automotive","Auto"]],["business",["Biznes","Business","Poslovanje"]]],"projects":[{"id":"klinika","cats":["health"],"live":false,"name":["Nallcom Klinika Psikologjike dhe Logopedike","Nallcom Psychology & Speech Therapy Clinic","Nallcom Psihološka i logopedska klinika"],"tag":["Website, termine online dhe paneli i klinikës","Website, online booking and clinic dashboard","Website, online zakazivanje i panel klinike"],"about":["Platformë e plotë për klinika psikologjike dhe logopedike: website-i publik, terminet online dhe paneli për orarin, pacientët, raportet dhe financat, për disa qytete njëkohësisht.","A complete platform for psychology and speech-therapy clinics: the public website, online booking and a dashboard for schedules, patients, reports and finances across several cities.","Kompletna platforma za psihološke i logopedske klinike: javni website, online zakazivanje i panel za raspored, pacijente, izveštaje i finansije u više gradova istovremeno."],"feats":[["Website me shërbimet, qytetet dhe telefonat, që ndryshohen nga paneli","Termine online: qyteti, terapisti, dita dhe ora e lirë","Kartela e pacientit, dokumentet dhe pagesat mujore","Raporte vizite, psikologjike dhe logopedike në A4 dhe PDF","Financat sipas qytetit, stafi, rolet dhe kopja rezervë"],["Website with services, cities and phone numbers, edited from the dashboard","Online booking: city, therapist, day and free slot","Patient file, documents and monthly payments","Visit, psychology and speech-therapy reports in A4 and PDF","Finances by city, staff, roles and backups"],["Website sa uslugama, gradovima i telefonima, koji se menjaju iz panela","Online zakazivanje: grad, terapeut, dan i slobodan termin","Karton pacijenta, dokumenti i mesečne uplate","Izveštaji o poseti, psihološki i logopedski, u A4 i PDF","Finansije po gradu, osoblje, uloge i rezervne kopije"]],"login":"admin / Nallcom2026","steps":[{"n":1,"t":["Website-i i klinikës","Clinic website","Website klinike"],"d":["Faqja publike me shërbimet, qytetet, telefonat dhe butonin “Cakto termin online”.","Public site with services, cities, phone numbers and a “Book online” button.","Javna stranica sa uslugama, gradovima, telefonima i dugmetom „Zakaži online“."]},{"n":3,"t":["Caktimi i terminit","Booking an appointment","Zakazivanje termina"],"d":["Pacienti zgjedh qytetin, terapistin, ditën dhe orën e lirë dhe merr kodin e terminit.","The patient picks the city, therapist, day and a free slot, and gets a booking code.","Pacijent bira grad, terapeuta, dan i slobodan termin i dobija šifru termina."]},{"n":5,"t":["Paneli","Dashboard","Kontrolna tabla"],"d":["Të ardhurat sipas qytetit, terminet e sotme e të muajit dhe grafiku i të ardhurave e kostove.","Income by city, today’s and this month’s appointments, and an income vs. cost chart.","Prihodi po gradu, današnji i mesečni termini i grafikon prihoda i troškova."]},{"n":8,"t":["Pacientët","Patients","Pacijenti"],"d":["Kartela e pacientit: terminet, raportet, dokumentet dhe pagesat mujore.","Patient file: appointments, reports, documents and monthly payments.","Karton pacijenta: termini, izveštaji, dokumenti i mesečne uplate."]},{"n":9,"t":["Raportet","Reports","Izveštaji"],"d":["Raporte vizite, vlerësimi e progresi, si dhe raporte psikologjike dhe logopedike.","Visit, assessment and progress reports, plus psychology and speech-therapy reports.","Izveštaji o poseti, proceni i napretku, kao i psihološki i logopedski izveštaji."]},{"n":12,"t":["Raporti për printim","Print-ready report","Izveštaj za štampu"],"d":["Raporti A4 me logon e klinikës, gati për printim ose PDF.","A4 report with the clinic’s logo, ready to print or save as PDF.","A4 izveštaj sa logom klinike, spreman za štampu ili PDF."]}]},{"id":"medical","cats":["health"],"live":false,"name":["Nallcom Medical Solution","Nallcom Medical Solution","Nallcom Medical Solution"],"tag":["HIS, radha me TV, laboratori dhe HR për spitale e poliklinika","HIS, TV queue, laboratory and HR for hospitals and polyclinics","HIS, red sa TV ekranom, laboratorija i HR za bolnice i poliklinike"],"about":["Platformë e unifikuar për spitale private, poliklinika dhe laboratorë. Të gjitha modulet punojnë mbi një databazë, me një kyçje dhe një panel administrimi, dhe çdo modul aktivizohet veçmas.","A unified platform for private hospitals, polyclinics and laboratories. Every module runs on one database with one login and one admin panel, and each module can be switched on separately.","Jedinstvena platforma za privatne bolnice, poliklinike i laboratorije. Svi moduli rade na jednoj bazi, sa jednom prijavom i jednim admin panelom, a svaki modul se uključuje posebno."],"feats":[["HIS: pacientët, kalendari, vizitat, diagnozat ICD-10, recetat dhe arka","Radha: kiosku i biletave, thirrja dhe TV me zë","Laboratori: porositë, barkodi, rezultatet, validimi dhe rezultatet online me QR","Nallcom HR: hyrje/dalje me GPS, turnet, pushimet dhe pagat","Rolet dhe lejet për çdo punonjës, kopja rezervë"],["HIS: patients, calendar, visits, ICD-10 diagnoses, prescriptions and billing","Queue: ticket kiosk, calling and TV with voice","Laboratory: orders, barcodes, results, validation and online results with QR","Nallcom HR: GPS clock-in, shifts, leave and pay","Roles and permissions for every employee, backups"],["HIS: pacijenti, kalendar, posete, ICD-10 dijagnoze, recepti i naplata","Red: kiosk za listiće, pozivanje i TV sa glasom","Laboratorija: nalozi, barkod, rezultati, validacija i online rezultati preko QR koda","Nallcom HR: prijava preko GPS-a, smene, odmori i plate","Uloge i dozvole za svakog zaposlenog, rezervne kopije"]],"login":"admin / Nallcom2026","steps":[{"n":2,"t":["Fillimi","Home","Početna"],"d":["Të gjitha modulet në një vend: HIS, radha me TV, laboratori, HR dhe rezultatet online.","All modules in one place: HIS, TV queue, laboratory, HR and online results.","Svi moduli na jednom mestu: HIS, red sa TV ekranom, laboratorija, HR i online rezultati."]},{"n":4,"t":["Pacientët","Patients","Pacijenti"],"d":["Regjistri me kërkim të shpejtë dhe kartela me vizitat, diagnozat ICD-10, recetat dhe analizat.","Register with quick search, and files with visits, ICD-10 diagnoses, prescriptions and tests.","Registar sa brzom pretragom i kartoni sa posetama, ICD-10 dijagnozama, receptima i analizama."]},{"n":8,"t":["Laboratori","Laboratory","Laboratorija"],"d":["Porositë e analizave, barkodi i mostrave, rezultatet me vlera referente dhe validimi.","Test orders, sample barcodes, results with reference ranges, and validation.","Nalozi za analize, barkod uzoraka, rezultati sa referentnim vrednostima i validacija."]},{"n":9,"t":["Radha","Queue","Red čekanja"],"d":["Stafi thërret numrin dhe numri del në TV me zë.","Staff call the next number and it appears on the TV with a voice announcement.","Osoblje poziva broj, a on se pojavljuje na TV ekranu uz glasovnu najavu."]},{"n":12,"t":["TV e radhës","Queue TV","TV za red"],"d":["Numri i thirrur, ordinanca dhe pritja në çdo linjë.","The called number, the room and the wait on every line.","Pozvani broj, ordinacija i čekanje na svakoj liniji."]},{"n":14,"t":["Rezultatet online","Online results","Online rezultati"],"d":["Pacienti skanon QR-në, shkruan PIN-in dhe shkarkon rezultatet.","The patient scans the QR code, enters a PIN and downloads the results.","Pacijent skenira QR kod, unosi PIN i preuzima rezultate."]}]},{"id":"fizio","cats":["health"],"live":true,"name":["Nallcom Klinika e Fizioterapisë","Nallcom Physiotherapy Clinic","Nallcom Klinika za fizioterapiju"],"tag":["Harta e trajtimit në trup, seancat dhe raportet","Treatment map on the body, sessions and reports","Mapa tretmana na telu, seanse i izveštaji"],"about":["Aplikacion për fizioterapeutë: çdo seancë shënohet direkt në figurën e trupit, me muskujt, teknikën, intensitetin dhe dhimbjen para e pas seancës. Paneli tregon terminet, ngarkesën dhe progresin.","An app for physiotherapists: each session is recorded right on the body figure, with muscles, technique, intensity and pain before and after. The dashboard shows appointments, workload and progress.","Aplikacija za fizioterapeute: svaka seansa se beleži direktno na figuri tela, sa mišićima, tehnikom, intenzitetom i bolom pre i posle. Panel prikazuje termine, opterećenje i napredak."],"feats":[["Figura anatomike përpara dhe prapa, me klikim në muskuj","Teknikat (masazh, TENS, ultrazë, dry needling) dhe intensiteti","Historia e pacientit me grafikun e dhimbjes","Raporti i seancës me ushtrimet për shtëpi, në PDF","Punon pa internet dhe pa instalim"],["Front and back anatomical figure, click on the muscles","Techniques (massage, TENS, ultrasound, dry needling) and intensity","Patient history with a pain chart","Session report with home exercises, as PDF","Works offline with nothing to install"],["Anatomska figura spreda i pozadi, klik na mišiće","Tehnike (masaža, TENS, ultrazvuk, dry needling) i intenzitet","Istorija pacijenta sa grafikonom bola","Izveštaj o seansi sa vežbama za kuću, u PDF-u","Radi bez interneta i bez instalacije"]],"login":null,"steps":[{"n":1,"t":["Paneli i klinikës","Clinic dashboard","Kontrolna tabla"],"d":["Terminet, seancat për javë, zonat e trupit dhe teknikat më të përdorura.","Appointments, sessions per week, and the body areas and techniques used most.","Termini, seanse po nedelji, delovi tela i najčešće tehnike."]},{"n":2,"t":["Seanca e re","New session","Nova seansa"],"d":["Zgjidhni teknikën dhe intensitetin, pastaj klikoni muskujt në figurë.","Pick the technique and intensity, then click the muscles on the figure.","Izaberite tehniku i intenzitet, pa kliknite mišiće na figuri."]},{"n":3,"t":["Historia e pacientit","Patient history","Istorija pacijenta"],"d":["Harta e seancave dhe grafiku i dhimbjes para dhe pas çdo seance.","Map of all sessions and a pain chart before and after each one.","Mapa svih seansi i grafikon bola pre i posle svake."]},{"n":4,"t":["Raporti i seancës","Session report","Izveštaj o seansi"],"d":["Raporti me figurat, zonat e trajtuara dhe ushtrimet për shtëpi, në PDF.","Report with body figures, treated areas and home exercises, as PDF.","Izveštaj sa figurama, tretiranim zonama i vežbama za kuću, u PDF-u."]}]},{"id":"hr","cats":["business"],"live":false,"name":["Nallcom HR & Time Attendance","Nallcom HR & Time Attendance","Nallcom HR & Time Attendance"],"tag":["Orari i punës me GPS, foto dhe llogaritje pagese","Time tracking with GPS, photo and pay calculation","Radno vreme sa GPS-om, fotografijom i obračunom plate"],"about":["Punëtori në telefon shtyp Hyrje, Dalje ose Dalje me leje; ruhet vendi në hartë dhe një foto. Admini sheh kush është në punë, ku e ka bërë hyrjen, sa orë ka punuar secili dhe sa pagesë i takon.","The worker taps Clock in, Clock out or Leave on their phone; the location and a photo are saved. The admin sees who is at work, where they clocked in, how many hours each has worked and what they are owed.","Radnik na telefonu pritisne Prijava, Odjava ili Izlazak uz dozvolu; čuvaju se lokacija i fotografija. Admin vidi ko je na poslu, gde se prijavio, koliko je ko radio i koliko mu pripada."],"feats":[["Aplikacion për telefon: hyrje, dalje, dalje me leje","GPS dhe foto në çdo regjistrim, zona e lejuar në hartë","Paneli “Sot në punë” me vijën kohore dhe hartën","Raporti i orëve, vonesave dhe pagesave, eksport në CSV","Orari zyrtar, festat dhe toleranca e vonesës"],["Phone app: clock in, clock out, leave","GPS and photo on every record, allowed zone on the map","“Today at work” dashboard with timeline and map","Hours, late arrivals and pay report, CSV export","Working hours, public holidays and lateness tolerance"],["Aplikacija za telefon: prijava, odjava, izlazak uz dozvolu","GPS i fotografija pri svakoj prijavi, dozvoljena zona na mapi","Panel „Danas na poslu“ sa vremenskom linijom i mapom","Izveštaj o satima, kašnjenjima i platama, izvoz u CSV","Radno vreme, praznici i tolerancija kašnjenja"]],"login":"admin / Nallcom2026 · arben / 1234","steps":[{"n":2,"t":["Sot në punë","Today at work","Danas na poslu"],"d":["Kush është në punë tani, vija kohore e ditës dhe harta e hyrjeve me foto.","Who’s at work now, the day’s timeline and a map of check-ins with photos.","Ko je sada na poslu, dnevna vremenska linija i mapa prijava sa fotografijama."]},{"n":4,"t":["Sektorët","Sites","Lokacije"],"d":["Vendet e punës me zonën në hartë; hyrjet pranohen vetëm brenda zonës.","Workplaces with their zone on the map; check-ins are accepted only inside it.","Radna mesta sa zonom na mapi; prijave se prihvataju samo unutar zone."]},{"n":5,"t":["Regjistrimet","Records","Evidencija"],"d":["Çdo hyrje dhe dalje me orën, foton, vendin dhe largësinë nga zona.","Every check-in and check-out with time, photo, location and distance from the zone.","Svaka prijava i odjava sa vremenom, fotografijom, lokacijom i udaljenošću od zone."]},{"n":6,"t":["Orët dhe pagesat","Hours and pay","Sati i plate"],"d":["Orët e punuara, vonesat dhe pagesa për çdo punëtor dhe periudhë.","Hours worked, late arrivals and pay for each worker and period.","Radni sati, kašnjenja i plata za svakog radnika i period."]},{"n":9,"t":["Aplikacioni i punëtorit","Worker app","Aplikacija za radnike"],"d":["Hyrje, Dalje ose Dalje me leje me një prekje, me GPS dhe foto.","Clock in, out or leave with one tap, with GPS and a photo.","Prijava, odjava ili izlazak uz dozvolu jednim dodirom, sa GPS-om i fotografijom."]}]},{"id":"pos","cats":["retail","food"],"live":true,"name":["Nallcom POS – Arka dhe Shitja","Nallcom POS – Checkout & Sales","Nallcom POS – Kasa i prodaja"],"tag":["Arka për dyqane me peshë dhe me copë","A till for shops selling by weight and by item","Kasa za prodavnice sa robom na meru i na komad"],"about":["Arkë e plotë me prekje për dyqane: produktet me peshë dhe me copë, pagesa me para ose kartë, kuponi, raportet dhe menaxhimi i produkteve e punëtorëve. Punon pa internet.","A complete touch till for shops: goods sold by weight or per item, cash or card payment, receipts, reports and product and staff management. Works offline.","Kompletna kasa na dodir za prodavnice: roba na meru i na komad, plaćanje gotovinom ili karticom, računi, izveštaji i upravljanje proizvodima i radnicima. Radi bez interneta."],"feats":[["Kyçje e punëtorëve me PIN 4-shifror","Peshim i shpejtë me butona 100 g, 250 g, 500 g, 1 kg","Kuponi për printer termik","Raportet e xhiros sipas orës, ditës dhe muajit","Produktet, kategoritë, punëtorët dhe kopja rezervë"],["Staff log in with a 4-digit PIN","Quick weighing with 100 g, 250 g, 500 g, 1 kg buttons","Receipts for thermal printers","Turnover reports by hour, day and month","Products, categories, staff and backups"],["Prijava radnika sa PIN-om od 4 cifre","Brzo merenje sa dugmadima 100 g, 250 g, 500 g, 1 kg","Račun za termalni štampač","Izveštaji o prometu po satu, danu i mesecu","Proizvodi, kategorije, radnici i rezervne kopije"]],"login":"PIN 1234 (Administratori) · PIN 0000 (Blerta)","steps":[{"n":2,"t":["Arka","Checkout","Kasa"],"d":["Produktet sipas kategorive, me çmim për kilogram ose për copë.","Products by category, priced per kilo or per item.","Proizvodi po kategorijama, sa cenom po kilogramu ili komadu."]},{"n":3,"t":["Peshimi ose sasia","Weight or quantity","Težina ili količina"],"d":["Gramët ose shuma në € për produktet me peshë, copët për të tjerat.","Grams or an amount in € for weighed goods, pieces for the rest.","Grami ili iznos u € za robu na meru, komadi za ostalo."]},{"n":5,"t":["Pagesa","Payment","Plaćanje"],"d":["Para në dorë ose kartë; kusuri llogaritet vetë.","Cash or card; change is calculated automatically.","Gotovina ili kartica; kusur se računa sam."]},{"n":7,"t":["Raportet","Reports","Izveštaji"],"d":["Xhiro, numri i shitjeve dhe mesatarja për faturë sipas orës, ditës ose muajit.","Turnover, number of sales and average receipt by hour, day or month.","Promet, broj prodaja i prosečan račun po satu, danu ili mesecu."]},{"n":9,"t":["Produktet","Products","Proizvodi"],"d":["Produktet, çmimet, kategoritë dhe fotot.","Products, prices, categories and photos.","Proizvodi, cene, kategorije i slike."]}]},{"id":"autoparts","cats":["retail","auto"],"live":true,"video":"autoparts","name":["Nallcom Auto Parts","Nallcom Auto Parts","Nallcom Auto Parts"],"tag":["Shitje dhe stok për dyqane të pjesëve të veturave","Sales and stock for car-parts stores","Prodaja i zalihe za prodavnice auto-delova"],"about":["Arkë dhe stok për dyqane të pjesëve të këmbimit: skanimi i barkodit, shporta, pagesa me kusur, stoku me lajmërim kur artikulli po mbaron dhe raportet e qarkullimit e të fitimit.","Checkout and stock for spare-parts stores: barcode scanning, cart, payment with change, stock with low-stock alerts, and turnover and profit reports.","Kasa i zalihe za prodavnice rezervnih delova: skeniranje barkoda, korpa, plaćanje sa kusurom, zalihe sa upozorenjem kad artikal ističe i izveštaji o prometu i dobiti."],"feats":[["Skaner USB ose kërkim me emër, kategori dhe veturë","Pagesa me kusur dhe faturë PDF","Stoku me minimum dhe furnizim","Qarkullimi dhe fitimi bruto sipas periudhës","Eksport në CSV"],["USB scanner or search by name, category and car","Payment with change and PDF invoice","Stock with minimums and restocking","Turnover and gross profit by period","CSV export"],["USB skener ili pretraga po nazivu, kategoriji i vozilu","Plaćanje sa kusurom i PDF faktura","Zalihe sa minimumom i dopunom","Promet i bruto dobit po periodu","Izvoz u CSV"]],"login":"PIN 1234 (Admin) · PIN 0000 (Lokali)","steps":[{"n":2,"t":["Kërkimi dhe skanimi","Search and scan","Pretraga i skeniranje"],"d":["Skaner USB ose kërkim me emër, kategori ose veturë, me çmimin dhe stokun.","USB scanner or search by name, category or car, with price and stock.","USB skener ili pretraga po nazivu, kategoriji ili vozilu, sa cenom i zalihama."]},{"n":3,"t":["Shporta","Cart","Korpa"],"d":["Sasia ndryshohet me + dhe −; totali llogaritet menjëherë.","Change quantities with + and −; the total updates instantly.","Količina se menja sa + i −; ukupno se odmah računa."]},{"n":4,"t":["Pagesa","Payment","Plaćanje"],"d":["Paratë e marra dhe kusuri që llogaritet vetë.","Amount received and change calculated for you.","Primljeni iznos i kusur koji se sam računa."]},{"n":6,"t":["Stoku","Stock","Zalihe"],"d":["Vlera e stokut, artikujt që po mbarojnë dhe furnizimi i shpejtë.","Stock value, items running low and quick restocking.","Vrednost zaliha, artikli koji ističu i brza dopuna."]},{"n":7,"t":["Qarkullimi","Turnover","Promet"],"d":["Qarkullimi, fitimi bruto dhe artikujt më të shitur sipas periudhës.","Turnover, gross profit and best-selling items by period.","Promet, bruto dobit i najprodavaniji artikli po periodu."]}]},{"id":"autoservice","cats":["auto"],"live":true,"video":"autoservice","name":["Nallcom Auto Service","Nallcom Auto Service","Nallcom Auto Service"],"tag":["Pranimi i veturave, punët dhe raportet e servisit","Car intake, jobs and service reports","Prijem vozila, radovi i servisni izveštaji"],"about":["Aplikacion për auto-servise: pranimi i veturës me targat RKS, arsyet e ardhjes, problemet, punët dhe pjesët me prekje, pastaj raporti A4 për klientin dhe historiku i çdo veture.","An app for garages: car intake with RKS plates, reasons for the visit, faults, work and parts by tapping, then an A4 report for the customer and a history for every car.","Aplikacija za auto-servise: prijem vozila sa RKS tablicama, razlozi dolaska, kvarovi, radovi i delovi dodirom, zatim A4 izveštaj za klijenta i istorija svakog vozila."],"feats":[["Pranim i shpejtë me targat dhe klientin","Pllaka me prekje për probleme, punë dhe pjesë","Raporti i servisit në PDF","Historiku i veturave dhe klientëve","Qarkullimi dhe listat e çmimeve"],["Fast intake with plate and customer","Touch tiles for faults, work and parts","Service report as PDF","Car and customer history","Turnover and price lists"],["Brz prijem sa tablicama i klijentom","Pločice na dodir za kvarove, radove i delove","Servisni izveštaj u PDF-u","Istorija vozila i klijenata","Promet i cenovnici"]],"login":"PIN 1234 (Admin) · PIN 0000 (Servisi)","steps":[{"n":2,"t":["Veturat në punë","Cars in the shop","Vozila u radu"],"d":["Veturat në servis tani dhe të përfunduarat sot, me targat RKS.","Cars being serviced now and those finished today, with RKS plates.","Vozila trenutno na servisu i ona završena danas, sa RKS tablicama."]},{"n":3,"t":["Pranim i ri","New intake","Novi prijem"],"d":["Targat, klienti, marka dhe arsyet e ardhjes me disa prekje.","Plate, customer, make and reasons for the visit in a few taps.","Tablice, klijent, marka i razlozi dolaska u nekoliko dodira."]},{"n":4,"t":["Fletëpranimi i punës","Job sheet","Radni nalog"],"d":["Problemet, punët dhe pjesët me prekje; çmimet dhe totali llogariten vetë.","Faults, work and parts by tapping; prices and total are calculated automatically.","Kvarovi, radovi i delovi dodirom; cene i ukupno se računaju sami."]},{"n":5,"t":["Raporti i servisit","Service report","Servisni izveštaj"],"d":["Raporti A4 për klientin, gati për printim ose PDF.","A4 report for the customer, ready to print or save as PDF.","A4 izveštaj za klijenta, spreman za štampu ili PDF."]},{"n":6,"t":["Historiku","History","Istorija"],"d":["Çdo veturë me vizitat, shpenzimet dhe vizitën e fundit.","Every car with its visits, total spend and last visit.","Svako vozilo sa posetama, ukupnim troškovima i poslednjom posetom."]}]},{"id":"estate","cats":["business"],"live":true,"name":["Nallcom Estate – Menaxhimi i Banesave","Nallcom Estate – Apartment Sales","Nallcom Estate – Prodaja stanova"],"tag":["Shitja e banesave për kompanitë ndërtuese","Apartment sales for construction companies","Prodaja stanova za građevinske firme"],"about":["Menaxhimi i komplekseve të banimit: ndërtesat në 3D me katet dhe banesat sipas statusit, kontratat, pagesat dhe këstet. Për kompanitë ndërtuese që shesin banesa dhe dyqane.","Management of residential complexes: buildings in 3D with floors and units by status, contracts, payments and instalments. For construction companies selling apartments and shops.","Upravljanje stambenim kompleksima: zgrade u 3D sa spratovima i jedinicama po statusu, ugovori, uplate i rate. Za građevinske firme koje prodaju stanove i lokale."],"feats":[["Ndërtesa në 3D: e lirë, në bisedime, e shitur","Plani i katit dhe i banesës","Kontratat, avansi, këstet dhe kredia","Këstet e vonuara dhe pagesat","Përdoruesit dhe kopja rezervë"],["3D building: available, in negotiation, sold","Floor and unit plans","Contracts, deposit, instalments and loans","Overdue instalments and payments","Users and backups"],["Zgrada u 3D: slobodno, u pregovorima, prodato","Plan sprata i stana","Ugovori, avans, rate i kredit","Zakasnele rate i uplate","Korisnici i rezervne kopije"]],"login":"admin / Nallcom2026","steps":[{"n":2,"t":["Paneli","Dashboard","Kontrolna tabla"],"d":["Komplekset në 3D, vlera e kontratave, të paguarat, të mbeturat dhe këstet e vonuara.","Complexes in 3D, contract value, paid, outstanding and overdue instalments.","Kompleksi u 3D, vrednost ugovora, plaćeno, preostalo i zakasnele rate."]},{"n":3,"t":["Kompleksi","Complex","Kompleks"],"d":["Katet sipas ngjyrës: e lirë, në bisedime, e shitur.","Floors coloured by status: available, in negotiation, sold.","Spratovi po bojama: slobodno, u pregovorima, prodato."]},{"n":4,"t":["Katet dhe banesat","Floors and units","Spratovi i jedinice"],"d":["Banesat dhe dyqanet sipas kateve, me statusin dhe çmimin.","Apartments and shops by floor, with status and price.","Stanovi i lokali po spratovima, sa statusom i cenom."]},{"n":5,"t":["Kontratat","Contracts","Ugovori"],"d":["Çdo kontratë me klientin, çmimin, të paguarën dhe të mbeturën.","Each contract with the client, price, paid and outstanding amounts.","Svaki ugovor sa klijentom, cenom, plaćenim i preostalim iznosom."]},{"n":6,"t":["Këstet","Instalments","Rate"],"d":["Këstet e vonuara dhe të dy muajve të ardhshëm; pagesa shënohet me një klikim.","Overdue instalments and those due in the next two months; mark a payment in one click.","Zakasnele rate i one za naredna dva meseca; uplata se beleži jednim klikom."]}]},{"id":"restaurant","cats":["food"],"live":false,"name":["Nallcom Restaurant – Porosi Online","Nallcom Restaurant – Online Ordering","Nallcom Restaurant – Online porudžbine"],"tag":["Website, porosi online, shanku dhe shoferët","Website, online orders, counter and drivers","Website, online porudžbine, šank i dostavljači"],"about":["Website dhe sistem i porosive online për restorante me dërgesë: klienti porosit nga menuja, shanku konfirmon dhe ia ngarkon shoferit, shoferi e dorëzon dhe bëhet barazimi i parave.","A website and online ordering system for delivery restaurants: the customer orders from the menu, the counter confirms and assigns a driver, the driver delivers and the cash is settled.","Website i sistem online porudžbina za restorane sa dostavom: kupac poručuje sa menija, šank potvrđuje i dodeljuje dostavljača, dostavljač isporučuje i radi se obračun novca."],"feats":[["Website i restorantit me menunë","Porosia online dhe ndjekja e statusit","Shanku me zile, kuzhina dhe dërgimi","Aplikacioni i shoferit dhe barazimi","Admini: produktet, fotot, përdoruesit dhe raportet"],["Restaurant website with the menu","Online ordering and status tracking","Counter with alerts, kitchen and dispatch","Driver app and cash-up","Admin: products, photos, users and reports"],["Website restorana sa menijem","Online porudžbina i praćenje statusa","Šank sa zvonom, kuhinja i otprema","Aplikacija za dostavljače i obračun","Admin: proizvodi, slike, korisnici i izveštaji"]],"login":"admin · shanku · arben — Nallcom2026","steps":[{"n":1,"t":["Website-i i restorantit","Restaurant website","Website restorana"],"d":["Ballina me menunë dhe butonin “Porosit online”.","Home page with the menu and an “Order online” button.","Početna sa menijem i dugmetom „Poruči online“."]},{"n":2,"t":["Porosia online","Online order","Online porudžbina"],"d":["Klienti zgjedh nga menuja dhe dërgon porosinë me emër, telefon dhe adresë.","The customer picks from the menu and sends the order with name, phone and address.","Kupac bira sa menija i šalje porudžbinu sa imenom, telefonom i adresom."]},{"n":4,"t":["Shanku","Counter","Šank"],"d":["Porositë e reja vijnë me zile; shanku i konfirmon dhe ia ngarkon shoferit.","New orders ring in; the counter confirms them and assigns a driver.","Nove porudžbine stižu uz zvono; šank ih potvrđuje i dodeljuje dostavljaču."]},{"n":5,"t":["Barazimi","Driver cash-up","Obračun"],"d":["Sa porosi ka dorëzuar çdo shofer dhe sa para duhet të sjellë.","How many orders each driver delivered and how much cash to hand in.","Koliko je porudžbina svaki dostavljač isporučio i koliko novca treba da preda."]},{"n":8,"t":["Aplikacioni i shoferit","Driver app","Aplikacija za dostavljače"],"d":["Porositë e ngarkuara, adresa në hartë dhe butoni “E dorëzuar”.","Assigned orders, the address on a map and a “Delivered” button.","Dodeljene porudžbine, adresa na mapi i dugme „Isporučeno“."]}]},{"id":"kiosk","cats":["food"],"live":false,"name":["Nallcom Kiosk – Porosi me Kioska","Nallcom Kiosk – Self-Order Kiosks","Nallcom Kiosk – Samouslužni kiosci"],"tag":["Kioska me prekje, kuzhina, recepsioni dhe TV","Touch kiosks, kitchen, front desk and TV","Kiosci na dodir, kuhinja, recepcija i TV"],"about":["Sistem si në restorantet e shpejta: klienti porosit në kioskë me prekje, merr kuponin me numër, porosia shkon në kuzhinë dhe në recepsion, dhe numri shfaqet në TV kur porosia është gati.","A fast-food style system: the customer orders at a touch kiosk and gets a numbered ticket, the order goes to the kitchen and front desk, and the number appears on the TV when it is ready.","Sistem kao u restoranima brze hrane: kupac poručuje na kiosku na dodir i dobija listić sa brojem, porudžbina ide u kuhinju i na recepciju, a broj se pojavljuje na TV-u kad je spremna."],"feats":[["Kioska me foto, opsione dhe sugjerime","Kuponi me numër për printer termik 80 mm","Kuzhina me kohëmatës, recepsioni dhe pagesat","TV me “Po përgatitet” dhe “Gati” me zë","Admini: produktet, çmimet, fotot dhe ofertat"],["Kiosk with photos, options and suggestions","Numbered ticket for 80 mm thermal printers","Kitchen with timers, front desk and payments","TV with “Preparing” and “Ready” plus voice","Admin: products, prices, photos and offers"],["Kiosk sa slikama, opcijama i predlozima","Listić sa brojem za termalni štampač 80 mm","Kuhinja sa tajmerom, recepcija i plaćanja","TV sa „U pripremi“ i „Spremno“ uz glas","Admin: proizvodi, cene, slike i ponude"]],"login":"admin / Nallcom2026","steps":[{"n":4,"t":["Menuja","Menu","Meni"],"d":["Kategoritë me foto; ofertat dhe më të shiturat dalin të parat.","Categories with photos; offers and best-sellers come first.","Kategorije sa slikama; ponude i najprodavanije su prve."]},{"n":5,"t":["Opsionet","Options","Opcije"],"d":["Madhësia, salca, pija dhe ekstrat, me çmimin që rifreskohet menjëherë.","Size, sauce, drink and extras, with the price updating instantly.","Veličina, sos, piće i dodaci, uz cenu koja se odmah osvežava."]},{"n":6,"t":["Kontrolli i porosisë","Order review","Pregled porudžbine"],"d":["Përmbledhja, sugjerimet, totali me TVSH dhe mënyra e pagesës.","Summary, suggestions, total with VAT and payment method.","Pregled, predlozi, ukupno sa PDV-om i način plaćanja."]},{"n":8,"t":["Kuzhina","Kitchen","Kuhinja"],"d":["Porositë e paguara me kohëmatës; “Fillo” dhe “Gati”.","Paid orders with timers; “Start” and “Ready”.","Plaćene porudžbine sa tajmerom; „Počni“ i „Spremno“."]},{"n":10,"t":["Ekrani TV","TV display","TV ekran"],"d":["Numrat në përgatitje dhe ata gati, me njoftim me zë.","Numbers in preparation and ready, with voice announcements.","Brojevi u pripremi i spremni, uz glasovnu najavu."]}]}]};
+const LI = {sq: 0, en: 1, sr: 2};
+let lang = 'sq';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const t = k => (D.ui[k] || [k])[LI[lang]] ?? D.ui[k][0];
+const L = a => Array.isArray(a) ? (a[LI[lang]] ?? a[0]) : a;
+const ic = (n, cls = 'ic') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const SRV = Object.fromEntries([...D.soft, ...D.field].map(s => [s.id, s]));
+const PRJ = Object.fromEntries(D.projects.map(p => [p.id, p]));
+const SEC_IC = {health: 'med', food: 'order', retail: 'pos', auto: 'car', office: 'hr', build: 'build'};
+
+/* language */
+function pickLang() {
+  try { const s = localStorage.getItem('nc_lang'); if (s && LI[s] !== undefined) return s; } catch (e) {}
+  for (const l of (navigator.languages || [navigator.language || 'sq'])) {
+    const c = String(l).toLowerCase().slice(0, 2);
+    if (c === 'sq') return 'sq';
+    if (['sr', 'hr', 'bs', 'me'].includes(c)) return 'sr';
+    if (c === 'en') return 'en';
+  }
+  return 'sq';
+}
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
+  try { localStorage.setItem('nc_lang', l); } catch (e) {}
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  renderAll();
+}
+
+/* hero workspace */
+let wsIdx = 0, wsTimer = null, wsAuto = true, wsStart = 0;
+const WS_MS = 6500;
+function renderTabs() {
+  $('#tabs').innerHTML = D.sectors.map((s, i) => `<button class="tab" role="tab" type="button" data-i="${i}" aria-selected="${i === wsIdx}">${ic(SEC_IC[s.id])}<span>${esc(L(s.name))}</span><span class="pg"><i></i></span></button>`).join('');
+  if (!$('#view').children.length) $('#view').innerHTML = D.sectors.map((s, i) => `<img src="projects/${s.img}.webp" alt="" ${i ? 'loading="lazy"' : ''} class="${i === wsIdx ? 'on' : ''}">`).join('');
+  showWs(wsIdx, false);
+}
+function showWs(i, user) {
+  wsIdx = i; const s = D.sectors[i];
+  document.querySelectorAll('.tab').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  document.querySelectorAll('#view img').forEach((im, j) => { im.classList.toggle('on', j === i); im.alt = j === i ? L(s.name) : ''; });
+  $('#wsAddr').textContent = s.id;
+  $('#wsCap').textContent = L(s.cap);
+  $('#wsInc').innerHTML = s.srv.slice(0, 5).map(k => `<span>${esc(L(SRV[k].name))}</span>`).join('');
+  const p = PRJ[s.projects[0]]; const live = s.projects.map(k => PRJ[k]).find(x => x.live);
+  $('#wsActs').innerHTML = `<button class="btn sm" type="button" data-open="${p.id}">${esc(t('ws_open'))}</button>` + (live ? `<button class="btn pri sm" type="button" data-demo="${live.id}">${ic('play')}${esc(t('ws_live'))}</button>` : '');
+  if (user) { wsAuto = false; document.querySelectorAll('.tab .pg i').forEach(x => x.style.width = '0'); }
+  wsStart = performance.now();
+}
+function wsTick(now) {
+  if (wsAuto && !document.hidden) {
+    const k = Math.min(1, (now - wsStart) / WS_MS);
+    const bar = document.querySelector('.tab[aria-selected=true] .pg i'); if (bar) bar.style.width = (k * 100) + '%';
+    if (k >= 1) { const b = document.querySelector('.tab[aria-selected=true] .pg i'); if (b) b.style.width = '0'; showWs((wsIdx + 1) % D.sectors.length, false); }
+  }
+  requestAnimationFrame(wsTick);
+}
+
+/* services */
+function renderServices() {
+  $('#soft').innerHTML = D.soft.map(s => `<article class="card sw"><div class="sthumb"><img src="projects/${s.img}.webp" alt="" loading="lazy"><span class="ibox">${ic(s.icon)}</span></div><div class="cb"><h3>${esc(L(s.name))}</h3><p>${esc(L(s.d))}</p><ul>${L(s.pts).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+  $('#field').innerHTML = D.field.map(s => `<article class="fc"><div class="fimg"><img src="assets/team/${s.img}.webp" alt="${esc(L(s.name))}" loading="lazy" width="1200" height="900"></div><div class="fb"><span class="ibox">${ic(s.icon)}</span><div><h3>${esc(L(s.name))}</h3><p>${esc(L(s.d))}</p></div></div></article>`).join('');
+}
+
+/* projects */
+let flt = 'all';
+function renderProjects() {
+  const n = c => c === 'all' ? D.projects.length : D.projects.filter(p => p.cats.includes(c)).length;
+  $('#flt').innerHTML = [['all', D.ui.flt_all], ...D.filters].map(([k, nm]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${flt === k}">${esc(L(nm))} <small>${n(k)}</small></button>`).join('');
+  const list = D.projects.filter(p => flt === 'all' || p.cats.includes(flt));
+  $('#pgrid').className = 'pgrid' + (flt === 'all' ? ' all' : '');
+  $('#pgrid').innerHTML = list.map(p => `<article class="pc">
+    <button class="shot" type="button" data-open="${p.id}" aria-label="${esc(t('prj_open'))}: ${esc(L(p.name))}"><img src="projects/${p.id}/card.webp" alt="" loading="lazy" width="800" height="500"><span class="badge ${p.live ? 'live' : ''}">${esc(t(p.live ? 'badge_live' : 'badge_srv'))}</span></button>
+    <div class="bd"><h3>${esc(L(p.name))}</h3><p class="tg">${esc(L(p.tag))}</p>
+    <div class="ft">${p.live ? `<button class="btn pri sm" type="button" data-demo="${p.id}">${ic('play')}${esc(t('ws_live'))}</button><button class="xbtn sq" type="button" data-open="${p.id}" aria-label="${esc(t('prj_open'))}" title="${esc(t('prj_open'))}">${ic('arrow')}</button>` : `<button class="btn sm" type="button" data-open="${p.id}">${esc(t('prj_open'))}${ic('arrow')}</button>`}</div></div></article>`).join('');
+  $('#ftPrj').innerHTML = D.projects.map(p => `<a href="#projekt-${p.id}">${esc(L(p.name).replace(/ [–-] .*/, ''))}</a>`).join('');
+}
+
+/* project detail */
+let curPrj = null;
+function openProject(id, push = true) {
+  const p = PRJ[id]; if (!p) return; curPrj = id;
+  const slides = [];
+  if (p.video) slides.push(`<figure class="slide"><div class="frm"><video src="video/${p.video}.mp4" muted loop playsinline controls preload="metadata" poster="projects/${p.id}/card.webp"></video></div><figcaption><b>${esc(t('det_video'))}</b></figcaption></figure>`);
+  p.steps.forEach(s => slides.push(`<figure class="slide"><div class="frm"><img src="projects/${p.id}/${String(s.n).padStart(2, '0')}.webp" alt="${esc(L(s.t))}" loading="lazy"></div><figcaption><b>${esc(L(s.t))}</b><span>${esc(L(s.d))}</span></figcaption></figure>`));
+  $('#det').innerHTML = `<div class="det-hd"><div><h2 id="detTitle">${esc(L(p.name))}</h2><p>${esc(L(p.tag))}</p></div><button class="xbtn x" type="button" data-close aria-label="${esc(t('close'))}">${ic('x')}</button></div>
+   <div class="gal"><div class="slides" id="slides">${slides.join('')}</div>
+   <div class="gnav"><div class="dots" id="dots">${slides.map((_, i) => `<button type="button" data-g="${i}" aria-label="${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>
+   <button class="xbtn" type="button" data-step="-1" aria-label="${esc(t('prev'))}">${ic('left')}</button><button class="xbtn" type="button" data-step="1" aria-label="${esc(t('next'))}">${ic('right')}</button></div></div>
+   <div class="det-bd"><div><h3>${esc(t('det_about'))}</h3><p class="ab">${esc(L(p.about))}</p>
+    <div class="kv">${p.login ? `<b>${esc(t('det_login'))}:</b> ${esc(p.login)}<br>` : ''}${esc(t('det_ui'))}</div>
+    ${p.live ? '' : `<p class="note">${esc(t('det_srvnote'))}</p>`}
+    <div class="det-acts">${p.live ? `<button class="btn pri" type="button" data-demo="${p.id}">${ic('play')}${esc(t('ws_live'))}</button>` : ''}<button class="btn ${p.live ? '' : 'pri'}" type="button" data-ask="${p.id}">${esc(t('det_ask'))}</button><a class="btn" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(t('b_msg') + ' ' + L(p.name))}" target="_blank" rel="noopener"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#wa"/></svg>WhatsApp</a></div></div>
+    <div><h3>${esc(t('det_feats'))}</h3><ul>${L(p.feats).map(f => `<li>${ic('check')}<span>${esc(f)}</span></li>`).join('')}</ul></div></div>`;
+  const dlg = $('#dDet'); if (!dlg.open) dlg.showModal();
+  $('#det').scrollTop = 0;
+  const sl = $('#slides');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector('video'); if (v) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }
+    if (e.isIntersecting && e.intersectionRatio > .6) { const i = [...sl.children].indexOf(e.target); document.querySelectorAll('#dots button').forEach((b, j) => b.setAttribute('aria-current', j === i)); }
+  }), {root: sl, threshold: [.6]});
+  [...sl.children].forEach(c => io.observe(c));
+  if (push && location.hash !== '#projekt-' + id) history.replaceState(null, '', '#projekt-' + id);
+}
+function slideBy(d) {
+  const sl = $('#slides'); if (!sl) return;
+  const i = Math.round(sl.scrollLeft / sl.clientWidth) + d;
+  const n = sl.children.length; const k = (i + n) % n;
+  sl.scrollTo({left: k * sl.clientWidth, behavior: 'smooth'});
+}
+function closeProject() {
+  $('#dDet').close();
+}
+$('#dDet').addEventListener('close', () => {
+  document.querySelectorAll('#det video').forEach(v => v.pause()); curPrj = null;
+  if (location.hash.startsWith('#projekt-')) history.replaceState(null, '', '#projektet');
+});
+$('#dDet').addEventListener('click', e => { if (e.target === $('#dDet')) closeProject(); });
+
+/* live demo */
+const DEMO_PATH = {pos: 'demo/pos/index.html', autoparts: 'demo/autoparts/index.html', autoservice: 'demo/autoservice/index.html', fizio: 'demo/fizio/index.html', estate: 'demo/estate/index.html'};
+function openDemo(id) {
+  const p = PRJ[id]; if (!p || !DEMO_PATH[id]) return;
+  $('#demoName').textContent = L(p.name);
+  $('#demoHint').textContent = (p.login ? p.login + ' · ' : '') + t('demo_hint');
+  $('#demoTab').href = DEMO_PATH[id];
+  $('#demoFrame').src = DEMO_PATH[id];
+  $('#dDemo').showModal();
+}
+$('#demoX').addEventListener('click', () => $('#dDemo').close());
+$('#dDemo').addEventListener('close', () => { $('#demoFrame').src = 'about:blank'; });
+
+/* builder */
+const B = {sec: 'health', srv: new Set(D.sectors[0].srv), size: 0};
+function renderBuilder() {
+  const opt = (id, label, on, icon, check) => `<button class="opt" type="button" data-b="${id}" aria-pressed="${on}">${check ? `<span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>` : ''}${icon ? ic(icon) : ''}${esc(label)}</button>`;
+  $('#bSec').innerHTML = D.sectors.map(s => opt('sec:' + s.id, L(s.name), B.sec === s.id, SEC_IC[s.id])).join('');
+  $('#bSoft').innerHTML = D.soft.map(s => opt('srv:' + s.id, L(s.name), B.srv.has(s.id), null, true)).join('');
+  $('#bField').innerHTML = D.field.map(s => opt('srv:' + s.id, L(s.name), B.srv.has(s.id), null, true)).join('');
+  $('#bSize').innerHTML = ['b_sz1', 'b_sz2', 'b_sz3'].map((k, i) => opt('size:' + i, t(k), B.size === i)).join('');
+  $('#bName').placeholder = lang === 'en' ? 'e.g. Dental Clinic Arta' : lang === 'sr' ? 'npr. Stomatološka ordinacija' : 'p.sh. Klinika Dentare Arta';
+  $('#bCity').placeholder = lang === 'en' ? 'e.g. Prishtina' : lang === 'sr' ? 'npr. Priština' : 'p.sh. Prishtinë';
+  updSheet();
+}
+function proposalText() {
+  const s = D.sectors.find(x => x.id === B.sec);
+  const soft = D.soft.filter(x => B.srv.has(x.id)).map(x => '• ' + L(x.name));
+  const field = D.field.filter(x => B.srv.has(x.id)).map(x => '• ' + L(x.name));
+  const apps = s.projects.map(k => L(PRJ[k].name));
+  const nm = $('#bName').value.trim(), city = $('#bCity').value.trim();
+  return [t('b_msg'), '', `${t('b_s1')}: ${L(s.name)}${nm ? ' – ' + nm : ''}${city ? ', ' + city : ''}`, `${t('b_s3')}: ${t(['b_sz1', 'b_sz2', 'b_sz3'][B.size])}`,
+    ...(soft.length ? ['', t('srv_soft') + ':', ...soft] : []), ...(field.length ? ['', t('srv_field') + ':', ...field] : []), '', t('b_apps') + ': ' + apps.join(', ')].join('\n');
+}
+function updSheet() {
+  const s = D.sectors.find(x => x.id === B.sec);
+  const soft = D.soft.filter(x => B.srv.has(x.id)), field = D.field.filter(x => B.srv.has(x.id));
+  const nm = $('#bName').value.trim(), city = $('#bCity').value.trim();
+  const li = arr => `<ul class="sl">${arr.map(x => `<li>${ic('check')}<span>${esc(L(x.name))}</span></li>`).join('')}</ul>`;
+  $('#sheet').innerHTML = `<div><h4>${esc(t('b_for'))}</h4><div class="who">${esc(nm || L(s.name))}<small>${esc([nm ? L(s.name) : '', city, t(['b_sz1', 'b_sz2', 'b_sz3'][B.size])].filter(Boolean).join(' · '))}</small></div></div>
+   ${soft.length ? `<div><h4>${esc(t('srv_soft'))}</h4>${li(soft)}</div>` : ''}${field.length ? `<div><h4>${esc(t('srv_field'))}</h4>${li(field)}</div>` : ''}
+   ${!soft.length && !field.length ? `<p class="empty">${esc(t('b_empty'))}</p>` : ''}
+   <div><h4>${esc(t('b_apps'))}</h4><div class="apps">${s.projects.map(k => `<button type="button" data-open="${k}">${esc(L(PRJ[k].name).replace(/ [–-] .*/, ''))}</button>`).join('')}</div></div>
+   <p class="nx">${esc(t('b_next'))}</p>`;
+  const n = soft.length + field.length; $('#bCount').textContent = `${n} ${lang === 'en' ? (n === 1 ? 'service' : 'services') : lang === 'sr' ? (n === 1 ? 'usluga' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'usluge' : 'usluga')) : (n === 1 ? 'shërbim' : 'shërbime')}`;
+  const txt = proposalText();
+  $('#bWa').href = `https://wa.me/${CFG.wa}?text=${encodeURIComponent(txt)}`;
+  $('#bMail').href = `mailto:${CFG.email}?subject=${encodeURIComponent('Nallcom – ' + t('b_sheet'))}&body=${encodeURIComponent(txt)}`;
+}
+$('#bName').addEventListener('input', updSheet);
+$('#bCity').addEventListener('input', updSheet);
+async function copyTxt(txt, btn) {
+  try { await navigator.clipboard.writeText(txt); const sp = btn.querySelector('span'); const o = sp.textContent; sp.textContent = t('b_copied'); setTimeout(() => sp.textContent = o, 1600); } catch (e) {
+    const r = document.createRange(); const pre = btn.closest('.res')?.querySelector('pre'); if (pre) { r.selectNodeContents(pre); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  }
+}
+$('#bCopy').addEventListener('click', e => copyTxt(proposalText(), e.currentTarget));
+
+/* process */
+function renderProcess() {
+  $('#proc').innerHTML = D.process.map(p => `<div class="st"><span class="ibox">${ic(p.icon)}</span><div><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p></div></div>`).join('');
+}
+
+/* contact */
+function renderForm() {
+  const cur = $('#fSrv').value;
+  $('#fSrv').innerHTML = [...D.soft, ...D.field].map(s => `<option value="${s.id}">${esc(L(s.name))}</option>`).join('') + `<option value="other">${esc(t('c_other'))}</option>`;
+  if (cur) $('#fSrv').value = cur;
+}
+function askFor(id) {
+  const p = PRJ[id]; if ($('#dDet').open) $('#dDet').close();
+  const svc = {klinika: 'med', medical: 'med', fizio: 'med', hr: 'hr', pos: 'pos', autoparts: 'pos', autoservice: 'custom', estate: 'custom', restaurant: 'order', kiosk: 'order'}[id];
+  $('#fSrv').value = svc;
+  $('#fMsg').value = `${t('det_ask')}: ${L(p.name)}`;
+  document.getElementById('kontakti').scrollIntoView({behavior: 'smooth'});
+  setTimeout(() => $('#fName').focus({preventScroll: true}), 700);
+}
+$('#cf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const ok = v('#fName') && (v('#fTel') || v('#fMail'));
+  $('#fErr').classList.toggle('on', !ok); if (!ok) return;
+  const srv = $('#fSrv').selectedOptions[0]?.textContent || '';
+  const txt = [t('b_msg'), '', `${t('c_fname')}: ${v('#fName')}`, v('#fCo') && `${t('c_fco')}: ${v('#fCo')}`, v('#fTel') && `${t('c_ftel')}: ${v('#fTel')}`, v('#fMail') && `${t('c_fmail')}: ${v('#fMail')}`, `${t('c_fsrv')}: ${srv}`, '', v('#fMsg')].filter(x => x !== '' && x !== false && x !== undefined).join('\n');
+  const res = $('#fRes');
+  if (CFG.web3formsKey) {
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({access_key: CFG.web3formsKey, subject: 'Nallcom – ' + srv, from_name: v('#fName'), name: v('#fName'), email: v('#fMail'), phone: v('#fTel'), company: v('#fCo'), service: srv, message: v('#fMsg')})});
+      if (r.ok) { res.innerHTML = `<b>${esc(t('c_ok'))}</b>`; res.classList.add('on'); $('#cf').reset(); renderForm(); return; }
+    } catch (err) {}
+  }
+  res.innerHTML = `<b>${esc(t('c_ready'))}</b><pre>${esc(txt)}</pre><div class="acts">
+    <a class="btn pri sm" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#wa"/></svg>WhatsApp</a>
+    <a class="btn sm" href="mailto:${CFG.email}?subject=${encodeURIComponent('Nallcom – ' + srv)}&body=${encodeURIComponent(txt)}">${ic('mail')}${esc(CFG.email)}</a>
+    <button class="btn sm" type="button" id="fCopy">${ic('copy')}<span>${esc(t('b_copy'))}</span></button></div>`;
+  res.classList.add('on');
+  $('#fCopy').addEventListener('click', ev => copyTxt(txt, ev.currentTarget));
+});
+
+/* global clicks */
+document.addEventListener('click', e => {
+  const fs = e.target.closest('[data-fs]');
+  if (fs) { const sc = $('#field'); const card = sc.querySelector('.fc'); return sc.scrollBy({left: (+fs.dataset.fs) * ((card?.offsetWidth || 360) + 16) * (innerWidth > 900 ? 2 : 1), behavior: 'smooth'}); }
+  const el = e.target.closest('[data-open],[data-demo],[data-ask],[data-close],[data-step],[data-g],.tab,[data-f],[data-b],.lang button');
+  if (!el) return;
+  if (el.matches('.lang button')) return setLang(el.dataset.l);
+  if (el.dataset.demo) return openDemo(el.dataset.demo);
+  if (el.dataset.open) return openProject(el.dataset.open);
+  if (el.dataset.ask) return askFor(el.dataset.ask);
+  if (el.hasAttribute('data-close')) return closeProject();
+  if (el.dataset.step) return slideBy(+el.dataset.step);
+  if (el.dataset.g) { const sl = $('#slides'); return sl.scrollTo({left: +el.dataset.g * sl.clientWidth, behavior: 'smooth'}); }
+  if (el.classList.contains('tab')) return showWs(+el.dataset.i, true);
+  if (el.dataset.f) { flt = el.dataset.f; return renderProjects(); }
+  if (el.dataset.b) {
+    const [k, v] = el.dataset.b.split(':');
+    if (k === 'sec') { B.sec = v; B.srv = new Set(D.sectors.find(s => s.id === v).srv); }
+    if (k === 'srv') { B.srv.has(v) ? B.srv.delete(v) : B.srv.add(v); }
+    if (k === 'size') B.size = +v;
+    return renderBuilder();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!$('#dDet').open) return;
+  if (e.key === 'ArrowRight') slideBy(1);
+  if (e.key === 'ArrowLeft') slideBy(-1);
+});
+$('#burger').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
+$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', false); } });
+
+function fromHash() {
+  const h = location.hash.slice(1);
+  if (h.startsWith('projekt-')) openProject(h.slice(8), false);
+}
+window.addEventListener('hashchange', fromHash);
+
+function renderAll() {
+  renderTabs(); renderServices(); renderProjects(); renderBuilder(); renderProcess(); renderForm();
+  $('#bDate').textContent = new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : lang === 'sr' ? 'sr-Latn' : 'sq-AL', {day: 'numeric', month: 'long', year: 'numeric'});
+  if (curPrj && $('#dDet').open) openProject(curPrj, false);
+}
+setLang(pickLang());
+fromHash();
+requestAnimationFrame(wsTick);
+}
+</script>
+</body>
+</html>
